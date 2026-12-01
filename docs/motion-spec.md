@@ -151,7 +151,7 @@ layout:
 
 ### M02 – Đếm số tiền tổng
 - **Trigger:** cùng M01 (delay 250), đổi tab (M08, 700 ms), đổi tầng (M09, 900 ms).
-- **Giá trị:** 0 → số thật trong 1300 ms, easing ease-out-quart, delay 250 ms. Định dạng `#,###` (dấu phẩy), số dạng tabular (không nhảy bề ngang).
+- **Giá trị:** 0 → số thật trong 1300 ms, easing ease-out-quart, delay 250 ms. Định dạng `#.###` (dấu chấm phân cách hàng nghìn, như Viettel Money), số dạng tabular (không nhảy bề ngang).
 - **Quy tắc:**
   - Mỗi tab chỉ đếm 1 lần trong một phiên vào màn. Quay lại tab đã đếm → hiện ngay số cuối.
   - Không đếm khi header đang thu gọn (p = 1) hoặc đang ẩn số dư (M10).
