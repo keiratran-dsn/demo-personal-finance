@@ -304,6 +304,8 @@ p{margin:0}
 .screen[data-hang="private"] .sync-compact .sync-txt{color:var(--neutral-40)}
 .screen[data-hang="private"] .hdr-bg{background:rgba(0,0,0,.32);box-shadow:inset 0 -1px 0 0 rgba(255,255,255,.12)}
 /* Nền Private đứng yên (không cuộn theo nội dung): tiêu đề khối nằm ngoài thẻ chuyển trắng để đọc được trên nền tối */
+/* Figma 1248:18875 (02/12): lớp kính của thẻ tài sản trắng 100% thay vì 60% → thẻ trắng đặc trên nền tối */
+.screen[data-hang="private"] .card-surface .blur{background:var(--white)}
 .screen[data-hang="private"] .scroller .h16{color:var(--white)}
 .screen[data-hang="private"] .ov-btn{background:var(--neutral-80);border-color:var(--neutral-60)}
 .screen[data-hang="private"] .ov-btn img{filter:brightness(0) invert(1)}
