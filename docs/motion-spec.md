@@ -246,7 +246,7 @@ onScroll(y):
 4. Chạy lại M01; đếm số 900 ms.
 
 ### M10 – Ẩn/hiện số dư (icon mắt)
-- **Phạm vi ẩn:** số tiền tổng, số tiền và chênh lệch từng tài sản, số dư nguồn tiền. KHÔNG ẩn số ở "Tổng quan tháng này" (theo BRD và Figma).
+- **Phạm vi ẩn:** số tiền tổng, số tiền và chênh lệch từng tài sản, số dư nguồn tiền, Tổng chi / Tổng thu ở "Tổng quan tháng này" (Quan chốt 02/12/2026, mở rộng hơn BRD).
 - **Hiệu ứng trên từng số bị ẩn:** 300 ms: blur 0→3→0, opacity 1→0.4→1. Đổi text giữa số thật và "******" tại 120 ms.
 - **Icon mắt:** nét gạch chéo dài 0→19 (ẩn) / 19→0 (hiện), xoay −40°, 250 ms ease-out-standard.
 - Đang ẩn: không chạy M02.
