@@ -15,6 +15,8 @@
   --dark100:#333333;          /* Dark100% */
   --neutral-80:#4E4E4E;       /* Neutral/Dark 80 – text/subtle */
   --neutral-60:#7A7A7A;       /* Neutral/Dark 60 – text/subtlest */
+  --neutral-40:#A7A7A7;       /* Neutral/color-neutral-40 */
+  --neutral-20:#D3D3D3;       /* Neutral/color-neutral-20 */
   --dark60:#888888;           /* Dark60% */
   --neutral-05:#F4F4F4;       /* Neutral/Dark 05 – border/subtle */
   --neutral-02:#FBFBFB;       /* Neutral/Dark 02 */
@@ -280,6 +282,28 @@ p{margin:0}
 .t-amount{position:absolute;z-index:6;left:0;top:0;transform-origin:0 0;pointer-events:none;
   transform:translate(calc((187.5px - 50%) * (1 - var(--p)) + 20px * var(--p)),calc(204px - 84px * var(--p))) scale(calc(1 - .3125 * var(--p)))}
 
+/* ===== Nền theo hạng thành viên (Figma section "Hạng" 1291:22323) =====
+   Hiện tại = nền tím mặc định; Standard / Priority / Private = component "Nền Quản lý tài chính" đổi ảnh theo hạng.
+   Private nền tối: chữ, icon vùng header chuyển trắng, tab nền tối (Figma 1248:18875), header thu gọn dùng kính tối. */
+.screen[data-hang="private"] .statusbar .time,
+.screen[data-hang="private"] .nav-title{color:var(--white)}
+.screen[data-hang="private"] > .statusbar img,
+.screen[data-hang="private"] .navrow img,
+.screen[data-hang="private"] .eye img,
+.screen[data-hang="private"] .sync-hero img,
+.screen[data-hang="private"] .sync-compact img{filter:brightness(0) invert(1)}
+.screen[data-hang="private"] .tabs-in{background:var(--neutral-100);border-color:var(--neutral-80)}
+.screen[data-hang="private"] .tabs .pill{background:var(--neutral-80);border-color:var(--neutral-60)}
+.screen[data-hang="private"] .tab{color:var(--neutral-40)}
+.screen[data-hang="private"] .tab.on{color:var(--white)}
+.screen[data-hang="private"] .t-label .tx{color:var(--neutral-20)}
+.screen[data-hang="private"] .eye::after{background:var(--white)}
+.screen[data-hang="private"] .t-amount .n{color:var(--white)}
+.screen[data-hang="private"] .t-amount .d{color:var(--neutral-40)}
+.screen[data-hang="private"] .sync-hero .sync-txt,
+.screen[data-hang="private"] .sync-compact .sync-txt{color:var(--neutral-40)}
+.screen[data-hang="private"] .hdr-bg{background:rgba(0,0,0,.32);box-shadow:inset 0 -1px 0 0 rgba(255,255,255,.12)}
+
 /* ===== Màn Phải trả ===== */
 .pane[hidden]{display:none}
 /* Tài sản & Phải trả (Figma 25/11): nội dung bắt đầu ở y=314 */
@@ -365,6 +389,7 @@ p{margin:0}
 .panel .acc select{font:inherit;font-weight:600;color:var(--neutral-100);background:#eef0f3;border:0;border-radius:10px;padding:7px 10px}
 .seg button{flex:1;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:600;color:var(--neutral-80);transition:background .2s,color .2s}
 .seg button.on{background:#fff;color:var(--neutral-100);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+#hangSeg button{padding:6px 4px;white-space:nowrap}
 .panel .acts{display:flex;gap:6px}
 .panel .acts button{flex:1;white-space:nowrap;padding:8px 10px;border-radius:10px;background:var(--neutral-100);color:#fff;font-size:12px;font-weight:600}
 .panel .acts button.ghost{background:#eef0f3;color:var(--neutral-100)}
@@ -1123,6 +1148,7 @@ p{margin:0}
  <div class="seg" id="subSeg" hidden><button data-sub="2a" class="on">Chưa nạp tiền</button><button data-sub="2b">Đã nạp tiền</button></div>
  <div class="seg" id="subSeg3"><button data-sub="3" class="on">Đủ 4 sản phẩm</button><button data-sub="3b">Một phần</button></div>
  <div class="sub" id="tierNote"></div>
+ <div class="seg" id="hangSeg"><button data-h="" class="on">Hiện tại</button><button data-h="standard">Standard</button><button data-h="priority">Priority</button><button data-h="private">Private</button></div>
  <div class="seg" id="seg"><button data-s="0" class="on">Mặc định</button><button data-s="1">Scroll</button></div>
  <div class="acts"><button id="demo">▶ Demo cuộn</button><button id="replay" class="ghost">↺ Intro</button></div>
 </div>
@@ -1796,6 +1822,27 @@ subSeg3.querySelectorAll("button").forEach(b => b.addEventListener("click", () =
 tier = new URLSearchParams(location.search).get("tang") || "3";
 if (!TIERS[tier]) tier = "3";
 syncTierUI(); applyTierNow();
+
+/* ===== Nền theo hạng thành viên (4 lựa chọn: Hiện tại / Standard / Priority / Private) ===== */
+const HANG_BG = { "": "assets/bgQLTC.jpg?v=3", standard: "assets/bgStandard.jpg", priority: "assets/bgPriority.jpg", private: "assets/bgPrivate.jpg" };
+const hangSeg = document.getElementById("hangSeg"), bgImgEl = document.getElementById("bgImg");
+Object.values(HANG_BG).forEach(src => { const im = new Image(); im.src = src; });
+function setHang(h, animate){
+  if (!(h in HANG_BG)) h = "";
+  hangSeg.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.h === h));
+  const u = new URL(location.href); h ? u.searchParams.set("hang", h) : u.searchParams.delete("hang");
+  try { history.replaceState(null, "", u); } catch (e) {}
+  const apply = () => { bgImgEl.src = HANG_BG[h]; h ? screen.dataset.hang = h : delete screen.dataset.hang; };
+  if (!animate || matchMedia("(prefers-reduced-motion: reduce)").matches) { apply(); return; }
+  const bgEl = bgImgEl.parentElement;
+  bgEl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: "forwards" }).finished.then(a => {
+    apply();
+    const go = () => { a.cancel(); bgEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "cubic-bezier(.2,.8,.2,1)" }); };
+    bgImgEl.complete ? go() : bgImgEl.addEventListener("load", go, { once: true });
+  });
+}
+hangSeg.querySelectorAll("button").forEach(b => b.addEventListener("click", () => setHang(b.dataset.h, true)));
+setHang(new URLSearchParams(location.search).get("hang") || "", false);
 
 /* ===== Bật/tắt bảng điều khiển (điện thoại) ===== */
 const panel = document.getElementById("panel"), pt = document.getElementById("panelToggle");
