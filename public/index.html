@@ -1824,7 +1824,7 @@ if (!TIERS[tier]) tier = "3";
 syncTierUI(); applyTierNow();
 
 /* ===== Nền theo hạng thành viên (4 lựa chọn: Hiện tại / Standard / Priority / Private) ===== */
-const HANG_BG = { "": "assets/bgQLTC.jpg?v=3", standard: "assets/bgStandard.jpg", priority: "assets/bgPriority.jpg", private: "assets/bgPrivate.jpg" };
+const HANG_BG = { "": "assets/bgQLTC.jpg?v=3", standard: "assets/bgStandard.jpg", priority: "assets/bgPriority.jpg", private: "assets/bgPrivate.jpg?v=2" };
 const hangSeg = document.getElementById("hangSeg"), bgImgEl = document.getElementById("bgImg");
 Object.values(HANG_BG).forEach(src => { const im = new Image(); im.src = src; });
 function setHang(h, animate){
@@ -1832,7 +1832,7 @@ function setHang(h, animate){
   hangSeg.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.h === h));
   const u = new URL(location.href); h ? u.searchParams.set("hang", h) : u.searchParams.delete("hang");
   try { history.replaceState(null, "", u); } catch (e) {}
-  const apply = () => { bgImgEl.src = HANG_BG[h]; h ? screen.dataset.hang = h : delete screen.dataset.hang; };
+  const apply = () => { bgImgEl.src = HANG_BG[h]; h ? screen.dataset.hang = h : delete screen.dataset.hang; syncHangBg(); };
   if (!animate || matchMedia("(prefers-reduced-motion: reduce)").matches) { apply(); return; }
   const bgEl = bgImgEl.parentElement;
   bgEl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: "forwards" }).finished.then(a => {
@@ -1841,6 +1841,12 @@ function setHang(h, animate){
     bgImgEl.complete ? go() : bgImgEl.addEventListener("load", go, { once: true });
   });
 }
+/* Private (Figma 1248:18875): nền tối không mờ dần, chỉ cao 812 ở đầu trang → cuộn theo nội dung,
+   để các khối bên dưới (Tổng quan tháng này, Hôm nay có gì mới) nằm trên nền sáng như Figma */
+function syncHangBg(){
+  bgImgEl.parentElement.style.transform = screen.dataset.hang === "private" ? `translateY(${-Math.max(0, sc.scrollTop)}px)` : "";
+}
+sc.addEventListener("scroll", syncHangBg, { passive: true });
 hangSeg.querySelectorAll("button").forEach(b => b.addEventListener("click", () => setHang(b.dataset.h, true)));
 setHang(new URLSearchParams(location.search).get("hang") || "", false);
 
