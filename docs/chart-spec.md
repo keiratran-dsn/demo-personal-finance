@@ -1,9 +1,9 @@
 # Spec biểu đồ tỷ trọng tài sản (donut) – Quản lý tài chính Phase 1
 
-> Hand-off cho dev native (iOS / Android). Cập nhật 11/12/2026 (bổ sung: đường nối gióng từ tâm chart).
-> Nguồn Figma: file `VMlUmr0pCaA0pZLanPtJ9g` (Tài chính thông minh), page Phase 1 `807:22203`.
+> Hand-off cho dev native (iOS / Android). Cập nhật 11/12/2026: đường nối gióng từ tâm chart; chốt màu vòng 1 khoản mục, bỏ inner shadow cung, giữ nhãn hiện sẵn.
+> Nguồn Figma (chỉ dùng page **Design Phase 1** `807:22203` và page **Component** `923:51571`): file `VMlUmr0pCaA0pZLanPtJ9g` (Tài chính thông minh).
 > - Component "Thẻ tài sản" `1003:6188`, các biến thể: Đầy đủ `1003:5907`, Một phần `1003:6079`, Chỉ nguồn tiền `1003:6132`, Ẩn số dư `1003:6001`.
-> - Màn tham chiếu: Tầng 3 đủ 4 sản phẩm `814:12764`, Tầng 3 một phần `814:12557`, Tầng 2 đã nạp tiền `814:13527`, 3 màn theo hạng thành viên (section "Hạng").
+> - Màn tham chiếu: Tầng 3 đủ 4 sản phẩm `814:12764`, Tầng 3 một phần `814:12557`, Tầng 2 đã nạp tiền `814:13527`.
 > - Prototype web: https://demo-personal-finance-pink.vercel.app (`?tang=3`, `?tang=3b`, `?tang=2b`).
 >
 > Đơn vị: pt (iOS) = dp (Android), khung thiết kế 375 × 812. Góc tính theo độ, **0° = hướng 3 giờ, tăng theo chiều kim đồng hồ** (cùng quy ước với Figma `arcData`).
@@ -45,17 +45,23 @@ ChartItem {
 | 6 | Vàng | `#F9D775` | Icon vé Vàng (glow `#FF9F1A`) |
 
 - Màu cung trùng màu thanh bên trái mỗi dòng trong danh sách tài sản bên dưới.
-- Trường hợp chỉ có ViettelPay (Tầng 2): Figma dùng `#ADB7EF` (nhạt hơn `#96A3EA`). **Cần design chốt** có giữ màu riêng này không; nếu không, dùng đúng màu khoản mục.
+- Vòng kín 1 khoản mục (ví dụ chỉ có ViettelPay ở Tầng 2) dùng **đúng màu của khoản mục đó** (ViettelPay `#96A3EA`), không có màu riêng.
 - Màu đang là hex trong Figma (chưa gắn variable) → dev khai báo thành token riêng của biểu đồ.
 
 ### 2.2 Tính % và góc
 
 1. `total = Σ value` (chỉ khoản mục > 0).
-2. `percent_i = value_i / total × 100`, **làm tròn số nguyên theo phương pháp phần dư lớn nhất** để tổng các nhãn luôn = 100%.
-3. Khoản mục > 0 nhưng làm tròn ra 0% → nhãn hiển thị `<1%`.
-4. Góc quét cung: `sweep_i = (360 − n × GAP) × value_i / total`, với `n` = số khoản mục > 0 và `GAP = 1.3°` (≈ 2 pt ở mép ngoài). Khi `n = 1` thì `GAP = 0`, vẽ vòng kín.
-5. **Góc quét tối thiểu 4°** (để cung đủ to còn thấy bo góc). Phần góc bù được trừ đều từ các cung lớn.
-6. Cung đầu tiên bắt đầu ở `270° + GAP/2`, các cung sau nối tiếp, cách nhau `GAP`.
+2. `percent_i = value_i / total × 100` (số thực).
+3. **Làm tròn % hiển thị – phương pháp phần dư lớn nhất.** Nếu làm tròn riêng từng số, tổng các nhãn có thể ra 99% hoặc 101%. Để tổng luôn đúng 100%:
+   1. Lấy phần nguyên của từng %.
+   2. Tính phần thiếu: `thiếu = 100 − Σ phần nguyên`.
+   3. Cộng thêm 1% lần lượt cho các khoản mục có **phần thập phân lớn nhất** đến khi hết phần thiếu (bằng nhau thì ưu tiên khoản mục có giá trị lớn hơn).
+
+   Ví dụ: 33,4% / 33,3% / 33,3%. Làm tròn riêng → 33 + 33 + 33 = 99%. Theo cách trên: phần nguyên 33 / 33 / 33, thiếu 1% → cộng cho khoản 33,4% (phần lẻ lớn nhất) → **34% / 33% / 33%**.
+4. Khoản mục > 0 nhưng % thực < 0,5% → nhãn `<1%`, không tham gia bước cộng phần thiếu.
+5. Góc quét cung tính theo **% thực (chưa làm tròn)**: `sweep_i = (360 − n × GAP) × value_i / total`, với `n` = số khoản mục > 0 và `GAP = 1.3°` (≈ 2 pt ở mép ngoài). Khi `n = 1` thì `GAP = 0`, vẽ vòng kín.
+6. **Góc quét tối thiểu 4°** (để cung đủ to còn thấy bo góc). Phần góc bù được trừ đều từ các cung lớn.
+7. Cung đầu tiên bắt đầu ở `270° + GAP/2`, các cung sau nối tiếp, cách nhau `GAP`.
 
 > Số trên Figma (10/10/10/40/30/20 = 110%) và độ dài cung chỉ là dữ liệu mẫu, không suy ra tỉ lệ từ đó.
 
@@ -83,24 +89,18 @@ Chiều cao khung khác nhau chỉ do vị trí nhãn trên cùng. Khuyến ngh�
 
 ### 3.2 Đĩa nền (lõi)
 
-Figma đang có **2 phiên bản**, cần design chốt 1:
+Là **hình tròn nằm dưới vòng cung** (Ellipse 2110 trong component, Ø 185, đồng tâm vòng). Nó lộ ra ở 3 chỗ: viền sáng dày (185 − 174) / 2 = 5.5 pt bao quanh mép ngoài donut, các khe hở giữa 2 cung, và lấp kín lỗ giữa donut.
 
-- **A – Component gốc** (`1003:5907`): fill `#F4F5FA`, viền 2 pt INSIDE gradient tuyến tính `#FFFFFF → #EAEAEA` (hướng trên-trái → dưới-phải, ~-49°).
-- **B – Màn 3 hạng** (override, prototype đang dùng): kính
-  - fill 1: `#FFFFFF` 30%
-  - fill 2: radial gradient tâm → mép: `#FFFFFF` 0% → `#FFFFFF` 100%
-  - viền 0.5 pt gradient tuyến tính: `#F2F2F2` 50% (0) → `#818181` 50% (0.41) → `#FFFFFF` 21% (1)
-  - inner shadow 1: `#FFFFFF` 10%, y 1, blur 4
-  - inner shadow 2: `#FFFFFF` 50%, y 2, blur 8
-
-Phần đĩa lộ ra ngoài mép cung: (185 − 174) / 2 = 5.5 pt → tạo viền sáng quanh donut. Giữa lỗ donut (r = 50.5) không vẽ gì thêm.
+- Fill `#F4F5FA`.
+- Viền 2 pt INSIDE, gradient tuyến tính `#FFFFFF → #EAEAEA` (hướng trên-trái → dưới-phải, ~-49°).
+- Không hiệu ứng khác. Giữa lỗ donut (r = 50.5) không vẽ gì thêm.
 
 ### 3.3 Cung
 
 - Hình vành khuyên: R ngoài 87, r trong 50.5.
 - **Bo góc 4 pt** ở cả 4 góc mỗi cung (2 góc mép ngoài, 2 góc mép trong).
 - Khe hở giữa 2 cung: `GAP = 1.3°` (≈ 2 pt mép ngoài, ≈ 1.1 pt mép trong). Khe là nền đĩa lộ ra.
-- **Inner shadow** (màn 3 hạng, prototype đã có): `#FFFFFF` 15%, y 2, blur 8, spread 0 → viền sáng mềm ở mép trong cung. Component gốc chưa có, design cần cập nhật component cho khớp.
+- Màu đặc, **không inner shadow**, không gradient, không đổ bóng.
 
 ### 3.4 Đường nối (cung → icon)
 
@@ -143,12 +143,7 @@ Phần đĩa lộ ra ngoài mép cung: (185 − 174) / 2 = 5.5 pt → tạo vi�
 
 ## 5. Tương tác
 
-**Phương án hiện tại (A – đã chốt cho Phase 1):** nhãn icon + % hiện sẵn; biểu đồ **không bấm được**. Muốn xem chi tiết → bấm dòng tài sản bên dưới.
-
-**Phương án B (đang đề xuất, chưa chốt):** Figma có 2 màn đặt cạnh màn Tầng 3:
-- Mặc định: ẩn icon, %, đường nối; chỉ còn vòng donut.
-- Chạm vào 1 cung: cung đó giữ màu, các cung khác opacity 0.32; tooltip nền trắng bo 8 (đổ bóng giống tag) hiện ngay trên cung, gồm chấm màu 8×8 + tên khoản mục / số tiền + %. Mỗi lần 1 tooltip; chạm cung khác → chuyển; chạm lại hoặc ra ngoài → đóng.
-- Vùng chạm: tính theo góc + bán kính (r 50.5–87, nới thêm 8 pt mỗi phía).
+Đã chốt: nhãn icon + % **hiện sẵn**; biểu đồ **không bấm được**, không có tooltip. Muốn xem chi tiết → bấm dòng tài sản bên dưới.
 
 ---
 
@@ -165,12 +160,10 @@ Phần đĩa lộ ra ngoài mép cung: (185 − 174) / 2 = 5.5 pt → tạo vi�
 
 ### iOS (SwiftUI)
 - Vẽ bằng `Canvas` hoặc `Shape`. Mỗi cung là 1 `Path` vành khuyên; bo góc 4 pt bằng `addArc(tangent1End:tangent2End:radius:)` tại 4 góc (hoặc dựng path cạnh thẳng rồi bo).
-- Inner shadow: vẽ path cung, `clip` theo chính nó, rồi vẽ viền ngoài dày với `.shadow(color: .white.opacity(0.15), radius: 4, y: 2)` (blur Figma 8 ≈ radius 4 trên iOS).
 - Quét: `.mask { SweepMask(progress:) }` với `progress` 0→1 chạy `timingCurve(0.65, 0, 0.35, 1, duration: 1.2)`.
 
 ### Android (Compose)
 - `Canvas` + `Path` vành khuyên (`arcTo` ngoài, `arcTo` trong ngược chiều); bo góc nhanh bằng `PathEffect.cornerPathEffect(4.dp.toPx())` khi vẽ fill.
-- Inner shadow: `drawIntoCanvas` + `Paint.setMaskFilter(BlurMaskFilter(8dp/2, INNER))` hoặc vẽ viền trắng 15% blur trong vùng clip của cung.
 - Quét: `clipPath` hình quạt với `Animatable` 0→360, `tween(1200, delayMillis = 250, easing = CubicBezierEasing(0.65f, 0f, 0.35f, 1f))`.
 
 ### Chung
@@ -179,10 +172,14 @@ Phần đĩa lộ ra ngoài mép cung: (185 − 174) / 2 = 5.5 pt → tạo vi�
 
 ---
 
-## 8. Câu hỏi còn mở (cần design / PO chốt)
+## 8. Đã chốt / còn mở
 
-1. Lõi đĩa dùng phiên bản A (component) hay B (kính, màn 3 hạng)?
-2. Màu vòng khi chỉ có ViettelPay: `#ADB7EF` hay `#96A3EA`?
-3. Giữ phương án A (nhãn hiện sẵn) hay chuyển sang B (chạm hiện tooltip)?
-4. Quy tắc làm tròn % và góc tối thiểu 4° là đề xuất của spec này, BRD chưa nêu.
-5. Inner shadow của cung chỉ có ở màn 3 hạng, cần đưa vào component gốc.
+Đã chốt (11/12/2026):
+- Đĩa nền (lõi): `#F4F5FA` + viền gradient 2 pt, theo component.
+- Vòng kín 1 khoản mục dùng đúng màu khoản mục (ViettelPay `#96A3EA`).
+- Nhãn icon + % hiện sẵn, không tooltip.
+- Cung màu đặc, không inner shadow.
+
+Còn mở (đề xuất của spec, BRD chưa nêu, cần PO xác nhận):
+1. Làm tròn % theo phần dư lớn nhất (mục 2.2).
+2. Góc quét tối thiểu 4° và nhãn `<1%`.
