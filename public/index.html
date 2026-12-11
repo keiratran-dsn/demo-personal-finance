@@ -73,8 +73,8 @@ p{margin:0}
 /* ===== Vùng cuộn ===== */
 .scroller{position:absolute;z-index:2;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain}
 .scroller::-webkit-scrollbar{display:none}
-.content{position:relative;padding-top:314px;padding-bottom:110px;box-sizing:border-box;min-height:942px}
-/* min-height = 812 + quãng thu gọn 130: tab ngắn (Phải trả) vẫn giữ được header thu gọn khi đổi tab */
+.content{position:relative;padding-top:310px;padding-bottom:110px;box-sizing:border-box;min-height:938px}
+/* min-height = 812 + quãng thu gọn 126: tab ngắn (Phải trả) vẫn giữ được header thu gọn khi đổi tab */
 .nav-title{position:absolute;z-index:6;left:50%;top:53px;width:247px;margin:0;transform:translate(-50%,calc(-8px * var(--p)));text-align:center;pointer-events:none;
   font-weight:700;font-size:16px;line-height:20px;color:var(--neutral-100);opacity:clamp(0,calc(1 - var(--p) * 2.5),1)}
 .sync-hero{position:absolute;top:258px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:4px;
@@ -312,7 +312,10 @@ p{margin:0}
 
 /* ===== Màn Phải trả ===== */
 .pane[hidden]{display:none}
-/* Tài sản & Phải trả (Figma 25/11): nội dung bắt đầu ở y=314 */
+/* Tài sản & Phải trả (Figma 11/12): Tổng số dư cao 94 (dòng Đồng bộ chỉ còn chữ, bỏ icon) → nội dung bắt đầu ở y=310.
+   Tầng 1 (Figma 814:13220 "Chưa có nguồn tiền"): ẩn dòng Đồng bộ → nội dung bắt đầu ở y=282 */
+#screen[data-tier="1"] .content{padding-top:282px}
+#screen[data-tier="1"] .sync-hero,#screen[data-tier="1"] .sync-compact{display:none}
 .pane-asset{padding-top:0}
 
 /* Cảm giác "túm block biểu đồ kéo lên"
@@ -335,7 +338,7 @@ p{margin:0}
 .ico30{position:relative;width:30px;height:30px;overflow:hidden;flex:none}
 .ico30 .shape{position:absolute;left:0;top:0;width:30px;height:30px}
 .qt{font-weight:510;font-size:14px;line-height:18px;letter-spacing:-.16px;color:var(--dark100);white-space:nowrap}
-.screen[data-tab="1"] .slot{margin-top:35px}
+.screen[data-tab="1"] .slot{margin-top:40px}
 .t-amount-in{display:flex;gap:2px;font-weight:700;font-size:32px;line-height:38px;letter-spacing:.39px;white-space:nowrap}
 .t-amount .n{color:var(--neutral-100)} .t-amount .d{color:var(--neutral-60)}
 .counting{font-variant-numeric:tabular-nums}
@@ -459,6 +462,10 @@ p{margin:0}
 .faq-it.open .faq-a p{opacity:1;transform:none;transition-delay:.08s}
 .faq-line{position:relative;height:0;width:100%}
 .faq-line img{position:absolute;left:0;right:0;top:-1px;width:100%;height:1px}
+/* Nút gọi tổng đài (Figma 1710:62343 "Câu hỏi thường gặp - thiết kế cũ"; Phase 1 làm theo thiết kế cũ) */
+.faq-bar{position:absolute;left:0;right:0;bottom:0;height:114px;background:var(--white);z-index:3}
+.faq-cta{position:absolute;left:16px;top:16px;width:343px;height:48px;border-radius:24px;background:var(--red);color:var(--white);
+  font-size:18px;line-height:22px;font-weight:510;box-shadow:0 6px 14px rgba(238,0,51,.25);display:flex;align-items:center;justify-content:center;text-decoration:none}
 
 /* Thanh toán tự động */
 .bl-shot{position:absolute;left:0;top:0;width:374.916px;height:812px;object-fit:cover}
@@ -647,7 +654,6 @@ p{margin:0}
 
      <div class="sync-hero">
       <span class="sync-row rise" style="--d:.5s">
-       <button class="ic-sync js-sync" aria-label="Đồng bộ"><img class="a" data-a="group36289" alt=""><img class="b" data-a="group36290" alt=""></button>
        <span class="sync-txt">Đồng bộ lúc 17:04 18/08/2025</span>
       </span>
      </div>
@@ -845,7 +851,6 @@ p{margin:0}
    <div class="t-amount"><div class="t-amount-in drop" style="--d:.25s"><span class="n" id="total">52.000.000</span><span class="d">đ</span></div></div>
 
    <div class="sync-compact">
-    <button class="ic-sync js-sync" style="pointer-events:auto" aria-label="Đồng bộ"><img class="a" data-a="group36289" alt=""><img class="b" data-a="group36290" alt=""></button>
     <span class="sync-txt">Đồng bộ lúc 17:04<br>18/08/2025</span>
    </div>
 
@@ -929,7 +934,7 @@ p{margin:0}
     <div class="home-ind"></div>
    </section>
 
-   <!-- Câu hỏi thường gặp (Figma 345:48665) -->
+   <!-- Câu hỏi thường gặp (Figma 345:48665; Phase 1 theo thiết kế cũ 1710:62343 – có nút gọi tổng đài) -->
    <section class="sv" id="svFaq" aria-label="Câu hỏi thường gặp">
     <div class="faq-bg"></div>
     <div class="sv-sc">
@@ -960,6 +965,7 @@ p{margin:0}
    </div>
      <div class="sv-row"><button class="ic24 ic-back" data-back aria-label="Quay lại"><span class="box"><img data-a="arrowLeft" alt=""></span></button><h2 class="sv-title">Câu hỏi thường gặp</h2></div>
     </header>
+    <div class="faq-bar"><a class="faq-cta" href="tel:18009000" role="button">Gọi tổng đài 1800 9000</a></div>
     <div class="home-ind"></div>
    </section>
 
@@ -1234,14 +1240,14 @@ addEventListener("resize", fit); fit();
 /* ===== Scroll → --p (0 = Mặc định, 1 = Scroll) ===== */
 const screen = document.getElementById("screen"), sc = document.getElementById("scroller"), tabbar = document.getElementById("tabbar");
 /* Quãng cuộn để thu gọn header: đồng bộ 130px cho cả 2 tab
-   (cả 2 tab: nội dung từ y=314 lên y=184, khớp màn Scroll trên Figma) */
-const COLL = [130, 130];
+   (cả 2 tab: nội dung từ y=310 lên y=184, khớp màn Scroll trên Figma; tầng 1 từ y=282) */
+const COLL = [126, 126];
 const TABS = [
   { label: "Tổng tài sản",   value: 52000000 },
   { label: "Dư nợ tháng này", value: 2152000 }
 ];
 let tab = 0;
-const C = () => COLL[tab];
+const C = () => (screen.dataset.tier === "1" ? 98 : COLL[tab]);
 const seg = document.getElementById("seg");
 let lastY = 0, ticking = false, busy = false, snapT;
 function update(){
@@ -1346,7 +1352,7 @@ let pressCommitAt = -1e9;
 
 /* Nhấn (Home): lún ngay khi chạm, nảy về khi nhả; tay đi quá 10 pt (đang cuộn/vuốt) thì huỷ */
 const PRESS = [
-  [".row,.ov-card,.qcard,.svc,.news,.bl-create", .97],
+  [".row,.ov-card,.qcard,.svc,.news,.bl-create,.faq-cta", .97],
   [".btn-dark,.onb-btn,.loan-btn,.hub-t", .94],
   [".ov-btn,.reg-x,.navrow button,.sv-row button,.bl-back,.hub-act button,.tc-month button,.ic-sync", .88]
 ];
@@ -1665,7 +1671,7 @@ document.getElementById("demo").addEventListener("click", async () => {
    Tầng 3: có tiền + ít nhất 1 SPTC                                                                 */
 const ASSETS = [
   { name: "Gửi tiết kiệm", c: "--c-tietkiem", cta: "Gửi ngay",      v: "30.000.000", d: "+ 1.152.066", dc: "up" },
-  { name: "Tích luỹ",      c: "--c-tichluy",  cta: "Nạp tiền ngay", v: "20.000.000", d: null,          dc: "no" },
+  { name: "Tích luỹ",      c: "--c-tichluy",  cta: "Nạp tiền ngay", v: "20.000.000", d: "0",         dc: "no" },
   { name: "Vàng",          c: "--c-vang",     cta: "Mua ngay",      v: "10.000.000", d: "+ 18.066",    dc: "up" },
   { name: "Chứng chỉ quỹ", c: "--c-ccq",      cta: "Mua ngay",      v: "2.000.000",  d: "- 6.066",     dc: "dn" }
 ];

@@ -252,6 +252,7 @@ onScroll(y):
 - Đang ẩn: không chạy M02.
 
 ### M11 – Nút đồng bộ
+- **Cập nhật 11/12/2026:** Figma đã bỏ icon reload, dòng "Đồng bộ lúc…" chỉ còn chữ (10/12, #7A7A7A). Prototype bỏ icon theo; các mô tả xoay icon bên dưới tạm không áp dụng cho Phase 1.
 - Chạm icon reload cạnh "Đồng bộ lúc…": icon xoay −360° (ngược chiều kim đồng hồ), 800 ms, easing (0.4, 0, 0.2, 1).
 - Đề xuất khi gắn API (BRD chưa mô tả, cần BA/PO xác nhận): xoay lặp tới khi có kết quả → cập nhật giờ đồng bộ → toast (M16). Khoá nút khi đang tải.
 
