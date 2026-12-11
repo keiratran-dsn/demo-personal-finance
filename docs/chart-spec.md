@@ -11,7 +11,7 @@
 | Tầng 3 | Đã có ≥ 1 sản phẩm tài chính | Luôn hiện, kèm % từng khoản mục |
 
 - Khoản mục có giá trị = 0 không vẽ cung, không có nhãn.
-- Chỉ còn 1 khoản mục > 0 → vẽ vòng tròn kín, không khe hở, nhãn "100%" (biến thể Chỉ nguồn tiền `1003:6132`).
+- Chỉ còn 1 khoản mục > 0 → vẽ vòng tròn kín, không khe hở, nhãn "100%" đặt ở góc 214° (biến thể Chỉ nguồn tiền `1003:6132`, xem 3.5.1).
 - Nút con mắt (ẩn số dư): **biểu đồ và % không đổi** (biến thể `Số dư = Ẩn` giống hệt `Số dư = Hiện`).
 
 ---
@@ -48,7 +48,7 @@
 6. **Góc quét tối thiểu 4°** (để cung đủ to còn thấy bo góc). Phần góc bù được trừ đều từ các cung lớn.
 7. Cung đầu tiên bắt đầu ở `270° + GAP/2`, các cung sau nối tiếp, cách nhau `GAP`.
 
-> Số trên Figma (10/10/10/40/30/20 = 110%) và độ dài cung chỉ là dữ liệu mẫu, không suy ra tỉ lệ từ đó.
+> Số trên Figma (10/10/10/40/30/20 = 120%) và độ dài cung chỉ là dữ liệu mẫu, không suy ra tỉ lệ từ đó.
 
 ---
 
@@ -56,12 +56,12 @@
 
 Khung biểu đồ nằm trong Thẻ tài sản (343 × 606, padding 16):
 
-| Biến thể | Khung chart | Tâm vòng (trong khung) | Khoảng cách xuống tiêu đề "Tài sản tài chính" |
-|---|---|---|---|
-| Đầy đủ | 311 × 256, x 16, y 16 | (150.5, 136) | 10 |
-| Một phần / Chỉ nguồn tiền | 311 × 248, x 16, y 16 | (150.5, 112) | 10 |
+| Khung chart | Tâm vòng (trong khung) | Khoảng cách xuống tiêu đề "Tài sản tài chính" |
+|---|---|---|
+| **311 × 256** cho mọi trường hợp, x 16, y 16 | **(150.5, 128)** – chính giữa khung | 10 |
 
-Chiều cao khung khác nhau chỉ do vị trí nhãn trên cùng. Khuyến nghị dev: khung cao cố định 256 (đầy đủ) / 248 (còn lại) để danh sách bên dưới không nhảy khi dữ liệu đổi.
+- Một khung duy nhất, tâm nằm giữa → khoảng trống trên và dưới đĩa nền bằng nhau (35 pt), nhãn đặt được ở mọi hướng. Danh sách bên dưới không nhảy khi dữ liệu đổi.
+- *(Đề xuất 11/12, cần chỉnh Figma)* Figma hiện có 2 khung: Đầy đủ 311 × 256 tâm (150.5, 136) và Một phần / Chỉ nguồn tiền 311 × 248 tâm (150.5, 112). Khung 248 chỉ còn 19 pt phía trên đĩa nền nên **không đặt được nhãn nào gần 12 giờ**; khung 256 tâm 136 chỉ còn 27 pt phía dưới nên **không đặt được nhãn ở 6 giờ**. Dữ liệu thật thì khoản mục có thể rơi vào bất kỳ góc nào.
 
 ### 3.1 Các lớp (từ dưới lên)
 
@@ -91,22 +91,37 @@ Là **hình tròn nằm dưới vòng cung** (Ellipse 2110 trong component, Ø 1
 
 - Nét đứt 1 pt, màu `#D3D3D3` (Neutral/color-neutral-20), dash `[1, 3]`, **đầu nét tròn (round cap)**. Đầu tròn cộng thêm 0,5 pt mỗi phía nên nhìn thấy là chấm tròn dài 2 pt, cách nhau 2 pt. Đầu vuông (butt) sẽ ra chấm 1 pt thưa và nhạt hơn Figma.
   - iOS: `StrokeStyle(lineWidth: 1, lineCap: .round, dash: [1, 3])`. Android: `Paint.Cap.ROUND` + `DashPathEffect(floatArrayOf(1f, 3f), 0f)` (đơn vị dp → px).
-- **Gióng từ tâm chart ra:** đường nối nằm trên tia đi qua tâm vòng `(cx, cy)` theo góc giữa cung `θ_mid` (kéo dài đường nối vào trong sẽ đi qua đúng tâm). Không vẽ đoạn nào bên trong vòng cung.
-- Đầu trong: `r = 88` (sát mép ngoài cung R 87, nằm trên viền sáng 6 pt của đĩa nền).
-- Đầu ngoài:
-  - Icon 30×30: `r = R_label − 10` (≈ 116) → đầu nét chui dưới icon ~5 pt, icon vẽ đè lên. Độ dài nét ≈ 28.
-  - Logo 30×30 (ViettelPay, Tiền di động): dừng ở mép logo → `r ≈ R_label − 15` (≈ 105). Độ dài nét ≈ 17–20.
-- Công thức điểm: `P(r) = (cx + r·cos θ_mid, cy + r·sin θ_mid)` (0° = 3 giờ, chiều kim đồng hồ, trục y hướng xuống).
+- **Đầu trong** luôn ở giữa cung: `A = P(88, θ_mid)` (sát mép ngoài cung R 87, nằm trên viền sáng 6 pt của đĩa nền).
+- **Đầu ngoài** nằm trên đoạn thẳng từ `A` tới tâm icon `C`, cách `C` một khoảng: **10 pt** với icon (đầu nét chui dưới icon ~5 pt, icon vẽ đè lên), **15 pt** với logo ViettelPay / Tiền di động (dừng ở mép logo).
+- Khi icon không phải dời (φ = θ_mid, xem 3.5) thì `A`, `C` và tâm vòng thẳng hàng → đường nối **gióng thẳng từ tâm ra**, đúng như Figma. Chỉ nhãn bị dời mới có đường nối hơi xiên.
+- Công thức điểm: `P(r, θ) = (cx + r·cos θ, cy + r·sin θ)` (0° = 3 giờ, chiều kim đồng hồ, trục y hướng xuống).
 
 ### 3.5 Icon + nhãn %
 
 - **Icon / logo:** export nguyên khối từ Figma (@2x/@3x), không vẽ lại. Kích thước đặt: tất cả icon và logo đều 30 × 30.
-- **Vị trí:** tâm icon nằm trên **cùng tia với đường nối** (tia `θ_mid` từ tâm vòng), bán kính `R_label = 126` với icon, `120` với logo (đo Figma: 120–130). Icon, đường nối và tâm chart thẳng hàng.
 - **Nhãn %:** Font 12/Regular 12 (SF Pro / Roboto 12, line-height 14), màu `#7A7A7A` (Text/subtlest). Căn giữa theo chiều dọc với icon, cách icon 4 pt:
-  - Icon nằm bên phải tâm vòng (`cos θ_mid ≥ 0`) → nhãn ở **bên phải** icon.
+  - Icon nằm bên phải tâm vòng (`cos φ ≥ 0`) → nhãn ở **bên phải** icon.
   - Bên trái → nhãn ở **bên trái** icon (căn phải).
-- **Tránh chồng nhãn:** nếu 2 icon cách nhau < 32 pt (tâm–tâm), xoay góc đặt icon sau (cả đường nối đi kèm, vẫn trên tia từ tâm) theo chiều kim đồng hồ đến khi đủ 32 pt, tối đa ±6° so với `θ_mid`; nếu vẫn chạm biên khung 311 thì giảm `R_label` tối đa xuống 116 (đường nối ngắn lại tương ứng).
-- Nhãn không được ra ngoài khung 311; icon có thể chạm sát mép (Figma: x = 0).
+- **Khối nhãn** = icon 30 × 30 + khoảng 4 + chữ % (rộng đo theo font thật). Đây là đơn vị dùng để kiểm tra va chạm.
+
+#### 3.5.1 Cách đặt nhãn (áp dụng cho mọi bộ dữ liệu)
+
+Mỗi khoản mục có góc đặt `φ` (ban đầu `φ = θ_mid`) và bán kính `R`. Tâm icon `C = P(R, φ)`.
+
+1. **Bán kính ưu tiên:** `R_pref = 126` với icon, `120` với logo (đo Figma: 120–130).
+2. **Chọn R tại góc φ:** dò `R` từ `R_pref` giảm dần mỗi 0,5 pt, tối đa xuống 100; lấy giá trị **đầu tiên** thoả cả 2 điều kiện:
+   - (a) Khối nhãn nằm trọn trong khung 311 × 256 (được chạm mép).
+   - (b) Icon và chữ cách đĩa nền ≥ 2 pt: khoảng cách từ tâm vòng tới hình chữ nhật của icon và của chữ đều ≥ 95 (= 93 + 2).
+   - Không có `R` nào thoả → góc φ **không đặt được**.
+3. **Góc không đặt được** (thường gặp gần 3 giờ / 9 giờ vì chữ nằm ngang chạm mép, hoặc sát mép trên/dưới): dời `φ` tới góc đặt được gần nhất, dò ±0,5°.
+4. **Tránh chồng:** thứ tự nhãn cố định theo thứ tự cung (theo `θ_mid`, chiều kim đồng hồ). Lặp lại cho mọi cặp nhãn: nếu 2 khối nhãn cách nhau < 4 pt thì nhãn đứng trước (theo thứ tự cung) dời **ngược** chiều kim đồng hồ 0,5°, nhãn đứng sau dời **cùng** chiều 0,5° (nhảy qua góc không đặt được nếu có), tính lại `R` theo bước 2. Dừng khi không còn cặp nào chạm nhau.
+   - **Nhãn của cung lớn (quét ≥ 20°) không được ra khỏi cung của mình** (chừa 2° mỗi đầu). Bị chặn thì chỉ nhãn kia dời → cụm nhãn của các cung nhỏ tự dạt sang chỗ trống, nhãn cung lớn giữ gần giữa cung.
+   - Sau 600 vòng mà vẫn kẹt (không nhãn nào dời được) thì bỏ ràng buộc trên, cho mọi nhãn dời tự do; tối đa 1.200 vòng.
+5. **Một khoản mục (vòng kín):** không có θ_mid → đặt `φ = 214°` (góc trên trái, theo Figma), đầu trong đường nối `P(88, 214°)`.
+6. Hàm thuần, không phụ thuộc màn hình: cùng dữ liệu + cùng độ rộng chữ → cùng kết quả trên iOS và Android.
+
+> Kiểm chứng trên trang thử: 8 bộ dữ liệu mẫu (gồm 3 khoản < 1% sát nhau ở 12 giờ, 6 khoản bằng nhau, vòng kín) và 3.000 bộ ngẫu nhiên → **không nhãn nào ra ngoài khung, không nhãn nào chồng nhau, thứ tự nhãn luôn đúng thứ tự cung**. Nhãn không bị dời thì đường nối vẫn gióng thẳng từ tâm như Figma.
+> Trường hợp cực đoan (4–5 khoản < 1% dồn một chỗ) nhãn có thể lệch tới khoảng 70° so với cung, đường nối dài và xiên hơn. Vẫn đọc được vì thứ tự nhãn trùng thứ tự cung.
 
 ---
 
@@ -153,7 +168,7 @@ Là **hình tròn nằm dưới vòng cung** (Ellipse 2110 trong component, Ø 1
 - Quét: `clipPath` hình quạt với `Animatable` 0→360, `tween(1200, delayMillis = 250, easing = CubicBezierEasing(0.65f, 0f, 0.35f, 1f))`.
 
 ### Chung
-- Tách hàm thuần `layout(items) → [Segment(start, sweep, color), Label(center, side, text)]` để unit test (làm tròn %, góc tối thiểu, tránh chồng nhãn).
+- Tách hàm thuần `layout(items, textWidth) → [Segment(start, sweep, color), Label(φ, R, center, side, text), Connector(A, end)]` để unit test (làm tròn %, góc tối thiểu, đặt nhãn 3.5.1). Bản tham chiếu chạy được: trang "Chart tài sản theo spec" (hàm `layout`, `placeNew`).
 
 ---
 
@@ -164,6 +179,11 @@ Là **hình tròn nằm dưới vòng cung** (Ellipse 2110 trong component, Ø 1
 - Vòng kín 1 khoản mục dùng đúng màu khoản mục (ViettelPay `#96A3EA`).
 - Nhãn icon + % hiện sẵn, không tooltip.
 - Cung màu đặc, không inner shadow.
+
+Đề xuất 11/12, cần chốt và chỉnh Figma:
+- Một khung 311 × 256, tâm (150.5, 128) cho mọi trường hợp (mục 3).
+- Cách đặt nhãn mục 3.5.1 thay cho quy tắc cũ "xoay tối đa 6°, R_label tối thiểu 116" (quy tắc cũ làm nhãn ra ngoài khung hoặc chồng nhau khi có khoản mục gần 3 giờ / 9 giờ / 12 giờ hoặc nhiều khoản nhỏ sát nhau).
+- Vòng kín 1 khoản mục: nhãn ở 214°.
 
 Còn mở (đề xuất của spec, BRD chưa nêu, cần PO xác nhận):
 1. Làm tròn % theo phần dư lớn nhất (mục 2.2).
