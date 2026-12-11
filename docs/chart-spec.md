@@ -22,12 +22,12 @@
 
 | # | Khoản mục | Màu cung | Icon nhãn |
 |---|---|---|---|
-| 1 | Tích luỹ | `#F3B05D` | Icon vé Tích luỹ (glow `#F88737`) |
+| 1 | Tích luỹ | `#F3B05D` | Icon Tích luỹ (glow `#F88737`) |
 | 2 | ViettelPay | `#96A3EA` | Logo ViettelPay đỏ 24×24 |
 | 3 | Tiền di động | `#BDA0F1` | Logo Mobile Money 24×24 |
-| 4 | Gửi tiết kiệm | `#F86571` | Icon vé Tiết kiệm (glow `#F97771`) |
-| 5 | Chứng chỉ quỹ | `#6EC9AA` | Icon vé CCQ (glow `#79CAAC`, ảnh opacity 0.8) |
-| 6 | Vàng | `#F9D775` | Icon vé Vàng (glow `#FF9F1A`) |
+| 4 | Gửi tiết kiệm | `#F86571` | Icon Tiết kiệm (glow `#F97771`) |
+| 5 | Chứng chỉ quỹ | `#6EC9AA` | Icon CCQ (glow `#79CAAC`, ảnh opacity 0.8) |
+| 6 | Vàng | `#F9D775` | Icon Vàng (glow `#FF9F1A`) |
 
 - Màu cung trùng màu thanh bên trái mỗi dòng trong danh sách tài sản bên dưới.
 - Vòng kín 1 khoản mục (ví dụ chỉ có ViettelPay ở Tầng 2) dùng **đúng màu của khoản mục đó** (ViettelPay `#96A3EA`), không có màu riêng.
@@ -93,14 +93,14 @@ Là **hình tròn nằm dưới vòng cung** (Ellipse 2110 trong component, Ø 1
 - **Gióng từ tâm chart ra:** đường nối nằm trên tia đi qua tâm vòng `(cx, cy)` theo góc giữa cung `θ_mid` (kéo dài đường nối vào trong sẽ đi qua đúng tâm). Không vẽ đoạn nào bên trong vòng cung.
 - Đầu trong: `r = 88` (sát mép ngoài cung R 87, nằm trên viền sáng 6 pt của đĩa nền).
 - Đầu ngoài:
-  - Icon vé 30×30: `r = R_label − 10` (≈ 116) → đầu nét chui dưới icon ~5 pt, icon vẽ đè lên. Độ dài nét ≈ 28.
+  - Icon 30×30: `r = R_label − 10` (≈ 116) → đầu nét chui dưới icon ~5 pt, icon vẽ đè lên. Độ dài nét ≈ 28.
   - Logo 24×24 (ViettelPay, Tiền di động): dừng cách mép logo 4 pt → `r ≈ R_label − 16` (≈ 104). Độ dài nét ≈ 17–20.
 - Công thức điểm: `P(r) = (cx + r·cos θ_mid, cy + r·sin θ_mid)` (0° = 3 giờ, chiều kim đồng hồ, trục y hướng xuống).
 
 ### 3.5 Icon + nhãn %
 
-- **Icon vé** 30 × 30: nền trắng bo góc (component "Shape icon Dịch vụ / Style = White"), bên trong có quầng màu Ø 16.7 blur 8.3 + icon sản phẩm ~18 pt. **Logo** ViettelPay / Mobile Money: 24 × 24, không nền.
-- **Vị trí:** tâm icon nằm trên **cùng tia với đường nối** (tia `θ_mid` từ tâm vòng), bán kính `R_label = 126` với icon vé, `120` với logo (đo Figma: 120–130). Icon, đường nối và tâm chart thẳng hàng.
+- **Icon** 30 × 30: nền trắng bo góc (component "Shape icon Dịch vụ / Style = White"), bên trong có quầng màu Ø 16.7 blur 8.3 + icon sản phẩm ~18 pt. **Logo** ViettelPay / Mobile Money: 24 × 24, không nền.
+- **Vị trí:** tâm icon nằm trên **cùng tia với đường nối** (tia `θ_mid` từ tâm vòng), bán kính `R_label = 126` với icon, `120` với logo (đo Figma: 120–130). Icon, đường nối và tâm chart thẳng hàng.
 - **Nhãn %:** Font 12/Regular 12 (SF Pro / Roboto 12, line-height 14), màu `#7A7A7A` (Text/subtlest). Căn giữa theo chiều dọc với icon, cách icon 4 pt:
   - Icon nằm bên phải tâm vòng (`cos θ_mid ≥ 0`) → nhãn ở **bên phải** icon.
   - Bên trái → nhãn ở **bên trái** icon (căn phải).
@@ -153,7 +153,7 @@ Là **hình tròn nằm dưới vòng cung** (Ellipse 2110 trong component, Ø 1
 
 ### Chung
 - Tách hàm thuần `layout(items) → [Segment(start, sweep, color), Label(center, side, text)]` để unit test (làm tròn %, góc tối thiểu, tránh chồng nhãn).
-- Export icon từ Figma ở @2x/@3x (icon vé 30×30, logo 24×24); không vẽ lại bằng code.
+- Export icon từ Figma ở @2x/@3x (icon 30×30, logo 24×24); không vẽ lại bằng code.
 
 ---
 
