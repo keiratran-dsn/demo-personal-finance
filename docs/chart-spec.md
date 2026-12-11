@@ -43,7 +43,7 @@
    3. Cộng thêm 1% lần lượt cho các khoản mục có **phần thập phân lớn nhất** đến khi hết phần thiếu (bằng nhau thì ưu tiên khoản mục có giá trị lớn hơn).
 
    Ví dụ: 33,4% / 33,3% / 33,3%. Làm tròn riêng → 33 + 33 + 33 = 99%. Theo cách trên: phần nguyên 33 / 33 / 33, thiếu 1% → cộng cho khoản 33,4% (phần lẻ lớn nhất) → **34% / 33% / 33%**.
-4. Khoản mục > 0 nhưng % thực < 0,5% → nhãn `<1%`, không tham gia bước cộng phần thiếu.
+4. Khoản mục > 0 nhưng % thực < 0,5% → nhãn `<1%`, không tham gia bước cộng phần thiếu. Khoản mục có nhãn sau làm tròn ra 0% (% thực từ 0,5% đến dưới 1% mà không được cộng phần thiếu) cũng hiển thị `<1%`.
 5. Góc quét cung tính theo **% thực (chưa làm tròn)**: `sweep_i = (360 − n × GAP) × value_i / total`, với `n` = số khoản mục > 0 và `GAP = 1.3°` (≈ 2 pt ở mép ngoài). Khi `n = 1` thì `GAP = 0`, vẽ vòng kín.
 6. **Góc quét tối thiểu 4°** (để cung đủ to còn thấy). Cung nào < 4° thì nâng lên 4°; tổng phần góc bù được **chia đều** (không theo tỉ lệ) và trừ vào các cung còn lại > 4°. Nếu trừ xong có cung tụt dưới 4° thì lặp lại bước này với cung đó.
 7. Cung đầu tiên bắt đầu ở `270° + GAP/2`, các cung sau nối tiếp, cách nhau `GAP`.
@@ -61,8 +61,8 @@ Khung biểu đồ nằm trong Thẻ tài sản (343 × 606, padding 16):
 | **311 × 256** cho mọi trường hợp, x 16, y 16 | **(150.5, 128)** – chính giữa khung | 10 |
 
 - Một khung duy nhất, tâm nằm giữa → khoảng trống trên và dưới đĩa nền bằng nhau (35 pt), nhãn đặt được ở mọi hướng. Danh sách bên dưới không nhảy khi dữ liệu đổi.
-- Lý do dùng 1 khung: khung Một phần / Chỉ nguồn tiền 311 × 248 tâm (150.5, 112) chỉ còn 19 pt phía trên đĩa nền nên **không đặt được nhãn nào gần 12 giờ**; khung Đầy đủ 311 × 256 tâm (150.5, 136) chỉ còn 27 pt phía dưới nên **không đặt được nhãn ở 6 giờ**.
-- **Figma cần cập nhật** theo mục này. Vị trí icon / nhãn trong Figma chỉ là minh hoạ với dữ liệu mẫu; dev đặt theo mục 3.5.1.
+- Không dời tâm lên hay xuống: tâm lệch lên thì không còn chỗ đặt nhãn gần 12 giờ, lệch xuống thì không còn chỗ ở 6 giờ.
+- Figma (component Thẻ tài sản, 5 biến thể có biểu đồ) vẽ theo mục 3.5.1 với dữ liệu mẫu. Dev đặt nhãn theo mục 3.5.1 với dữ liệu thật, không lấy toạ độ cố định từ Figma.
 
 ### 3.1 Các lớp (từ dưới lên)
 
@@ -198,16 +198,3 @@ Nhãn icon + % **hiện sẵn** (trừ trường hợp ẩn toàn bộ nhãn ở
 ### Chung
 - Tách hàm thuần `layout(items, textWidth) → { segments: [Segment(start, sweep, color, cornerOuter, cornerInner)], labels: [Label(φ, R, center, side, text)], connectors: [Connector(A, end)], showLabels }` để unit test (làm tròn %, góc tối thiểu, đặt nhãn 3.5.1).
 - Bản tham chiếu chạy được: trang "Chart tài sản theo spec", chọn "A – Quanh vòng…" (hàm `layout`, `placeHide`). Bảng "Kết quả hàm layout()" trên trang có đủ số liệu để so với kết quả của app.
-
----
-
-## 8. Figma cần cập nhật / còn mở
-
-Figma cần cập nhật:
-- Biến thể Một phần (`1003:6079`) và Chỉ nguồn tiền (`1003:6132`, `1003:6187`) của component Thẻ tài sản: frame "Chart tổng tài sản" đang cao 248 → tăng lên 256 cho bằng biến thể Đầy đủ. Danh sách "Tài sản tài chính" bên dưới dịch xuống 8 pt.
-- Cả 3 biến thể có biểu đồ: tâm vòng về y = 128 (Đầy đủ đang 136, Một phần / Chỉ nguồn tiền đang 112).
-
-Còn mở (spec đề xuất, BRD chưa nêu, cần PO xác nhận):
-1. Làm tròn % theo phần dư lớn nhất (mục 2.2).
-2. Góc quét tối thiểu 4° và nhãn `<1%`.
-3. Khoản có % thực từ 0,5% đến dưới 1% có thể ra nhãn "0%" nếu không được cộng phần thiếu (ví dụ 0,6% khi các khoản khác có phần lẻ lớn hơn). Đề xuất: nhãn 0% hiển thị thành `<1%`.
