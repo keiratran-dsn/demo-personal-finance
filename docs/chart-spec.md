@@ -1,6 +1,6 @@
 # Spec biểu đồ tỷ trọng tài sản (donut) – Quản lý tài chính Phase 1
 
-> Hand-off cho dev native (iOS / Android). Cập nhật 11/12/2026: đường nối gióng từ tâm chart; chốt màu vòng 1 khoản mục, bỏ inner shadow cung, giữ nhãn hiện sẵn.
+> Hand-off cho dev native (iOS / Android). Cập nhật 11/12/2026: đường nối gióng từ tâm chart; chốt màu vòng 1 khoản mục, bỏ inner shadow cung, giữ nhãn hiện sẵn; lõi đĩa Ø186 cách cung đều 6 pt.
 > Nguồn Figma (chỉ dùng page **Design Phase 1** `807:22203` và page **Component** `923:51571`): file `VMlUmr0pCaA0pZLanPtJ9g` (Tài chính thông minh).
 > - Component "Thẻ tài sản" `1003:6188`, các biến thể: Đầy đủ `1003:5907`, Một phần `1003:6079`, Chỉ nguồn tiền `1003:6132`, Ẩn số dư `1003:6001`.
 > - Màn tham chiếu: Tầng 3 đủ 4 sản phẩm `814:12764`, Tầng 3 một phần `814:12557`, Tầng 2 đã nạp tiền `814:13527`.
@@ -82,14 +82,14 @@ Chiều cao khung khác nhau chỉ do vị trí nhãn trên cùng. Khuyến ngh�
 
 | Lớp | Kích thước | Mô tả |
 |---|---|---|
-| 1. Đĩa nền (lõi) | Ø 185, đồng tâm vòng (lệch y −1.5 trong Figma, dev đặt đồng tâm) | Xem 3.2 |
+| 1. Đĩa nền (lõi) | Ø 186, đồng tâm vòng, cách mép ngoài cung đều **6 pt** mỗi phía | Xem 3.2 |
 | 2. Vòng cung | Ø ngoài 174 (R = 87), Ø trong 100.9 (r = 0.58 × R = 50.5), dày 36.5 | Xem 3.3 |
 | 3. Đường nối | nét đứt | Xem 3.4 |
 | 4. Icon + nhãn % | | Xem 3.5 |
 
 ### 3.2 Đĩa nền (lõi)
 
-Là **hình tròn nằm dưới vòng cung** (Ellipse 2110 trong component, Ø 185, đồng tâm vòng). Nó lộ ra ở 3 chỗ: viền sáng dày (185 − 174) / 2 = 5.5 pt bao quanh mép ngoài donut, các khe hở giữa 2 cung, và lấp kín lỗ giữa donut.
+Là **hình tròn nằm dưới vòng cung** (Ellipse 2110 trong component, Ø 186 = 174 + 2 × 6, đồng tâm vòng). Nó lộ ra ở 3 chỗ: viền sáng dày đều **6 pt** bao quanh mép ngoài donut, các khe hở giữa 2 cung, và lấp kín lỗ giữa donut.
 
 - Fill `#F4F5FA`.
 - Viền 2 pt INSIDE, gradient tuyến tính `#FFFFFF → #EAEAEA` (hướng trên-trái → dưới-phải, ~-49°).
@@ -106,7 +106,7 @@ Là **hình tròn nằm dưới vòng cung** (Ellipse 2110 trong component, Ø 1
 
 - Nét đứt 1 pt, màu `#D3D3D3` (Neutral/color-neutral-20), dash `[1, 3]`.
 - **Gióng từ tâm chart ra:** đường nối nằm trên tia đi qua tâm vòng `(cx, cy)` theo góc giữa cung `θ_mid` (kéo dài đường nối vào trong sẽ đi qua đúng tâm). Không vẽ đoạn nào bên trong vòng cung.
-- Đầu trong: `r = 88` (sát mép ngoài cung R 87, nằm trên viền sáng của đĩa nền).
+- Đầu trong: `r = 88` (sát mép ngoài cung R 87, nằm trên viền sáng 6 pt của đĩa nền).
 - Đầu ngoài:
   - Icon vé 30×30: `r = R_label − 10` (≈ 116) → đầu nét chui dưới icon ~5 pt, icon vẽ đè lên. Độ dài nét ≈ 28.
   - Logo 24×24 (ViettelPay, Tiền di động): dừng cách mép logo 4 pt → `r ≈ R_label − 16` (≈ 104). Độ dài nét ≈ 17–20.

@@ -99,7 +99,8 @@ p{margin:0}
 
 /* Chart 311×256 */
 .chart{position:relative;width:311px;height:256px;overflow:hidden}
-.chart .ring{position:absolute;left:57.5px;top:42px;width:185px;height:185px}
+/* Lõi đĩa cách cung màu đều 6 mỗi cạnh (Figma 11/12): Ø186 = 174 + 2×6 */
+.chart .ring{position:absolute;left:57.5px;top:43px;width:186px;height:186px}
 .chart .ring img,.pie img,.fill{position:absolute;inset:0;width:100%;height:100%}
 .pie{position:absolute;left:63.5px;top:49px;width:174px;height:174px;
   -webkit-mask:conic-gradient(#000 var(--sweep),transparent 0);mask:conic-gradient(#000 var(--sweep),transparent 0)}
@@ -734,14 +735,14 @@ p{margin:0}
 
        <!-- Chart một phần – Tầng 3 sở hữu một phần SPTC (Figma 814:12557, 311×248): Gửi tiết kiệm, Tích luỹ, Tiền di động -->
        <div class="chart chart-part" id="chartPart">
-        <div class="ring" style="top:18px"><img data-a="vtpRing" alt=""></div>
-        <div class="pie" style="top:25px"><img src="assets/piePart.png?v=4" alt=""></div>
+        <div class="ring" style="left:57px;top:18px"><img data-a="vtpRing" alt=""></div>
+        <div class="pie" style="left:63px;top:24px"><img src="assets/piePart.png?v=4" alt=""></div>
         <img class="part-ov fd" src="assets/chartPartOv.png" alt="" style="--i:1">
        </div>
 
        <!-- Chart 100% ViettelPay – Tầng 2 đã nạp tiền (Figma 300:15232, 311×248) -->
        <div class="chart chart-vtp" id="chartVtp">
-        <div class="ring" style="top:18px"><img data-a="vtpRing" alt=""></div>
+        <div class="ring" style="top:19px"><img data-a="vtpRing" alt=""></div>
         <div class="pie" style="top:25px"><img data-a="pieVtpFull" alt=""></div>
         <p class="pct fd" style="left:0;top:34px;--i:0">100%</p>
         <div class="ln fd" style="left:217.32px;top:54.77px;width:32.362px;transform:rotate(140.58deg);--i:1"><img data-a="vtpConnA" alt=""></div>
