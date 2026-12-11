@@ -1,6 +1,6 @@
 # Spec biểu đồ tỷ trọng tài sản (donut) – Quản lý tài chính Phase 1
 
-> Hand-off cho dev native (iOS / Android). Cập nhật 11/12/2026.
+> Hand-off cho dev native (iOS / Android). Cập nhật 11/12/2026 (bổ sung: đường nối gióng từ tâm chart).
 > Nguồn Figma: file `VMlUmr0pCaA0pZLanPtJ9g` (Tài chính thông minh), page Phase 1 `807:22203`.
 > - Component "Thẻ tài sản" `1003:6188`, các biến thể: Đầy đủ `1003:5907`, Một phần `1003:6079`, Chỉ nguồn tiền `1003:6132`, Ẩn số dư `1003:6001`.
 > - Màn tham chiếu: Tầng 3 đủ 4 sản phẩm `814:12764`, Tầng 3 một phần `814:12557`, Tầng 2 đã nạp tiền `814:13527`, 3 màn theo hạng thành viên (section "Hạng").
@@ -105,16 +105,21 @@ Phần đĩa lộ ra ngoài mép cung: (185 − 174) / 2 = 5.5 pt → tạo vi�
 ### 3.4 Đường nối (cung → icon)
 
 - Nét đứt 1 pt, màu `#D3D3D3` (Neutral/color-neutral-20), dash `[1, 3]`.
-- Đi theo hướng góc giữa cung `θ_mid`, từ `R + 4` đến mép icon (dài ~17–34 pt tuỳ vị trí).
+- **Gióng từ tâm chart ra:** đường nối nằm trên tia đi qua tâm vòng `(cx, cy)` theo góc giữa cung `θ_mid` (kéo dài đường nối vào trong sẽ đi qua đúng tâm). Không vẽ đoạn nào bên trong vòng cung.
+- Đầu trong: `r = 88` (sát mép ngoài cung R 87, nằm trên viền sáng của đĩa nền).
+- Đầu ngoài:
+  - Icon vé 30×30: `r = R_label − 10` (≈ 116) → đầu nét chui dưới icon ~5 pt, icon vẽ đè lên. Độ dài nét ≈ 28.
+  - Logo 24×24 (ViettelPay, Tiền di động): dừng cách mép logo 4 pt → `r ≈ R_label − 16` (≈ 104). Độ dài nét ≈ 17–20.
+- Công thức điểm: `P(r) = (cx + r·cos θ_mid, cy + r·sin θ_mid)` (0° = 3 giờ, chiều kim đồng hồ, trục y hướng xuống).
 
 ### 3.5 Icon + nhãn %
 
 - **Icon vé** 30 × 30: nền trắng bo góc (component "Shape icon Dịch vụ / Style = White"), bên trong có quầng màu Ø 16.7 blur 8.3 + icon sản phẩm ~18 pt. **Logo** ViettelPay / Mobile Money: 24 × 24, không nền.
-- **Vị trí:** tâm icon nằm trên tia `θ_mid` từ tâm vòng, bán kính `R_label = 126` (đo Figma: 120–130).
+- **Vị trí:** tâm icon nằm trên **cùng tia với đường nối** (tia `θ_mid` từ tâm vòng), bán kính `R_label = 126` với icon vé, `120` với logo (đo Figma: 120–130). Icon, đường nối và tâm chart thẳng hàng.
 - **Nhãn %:** Font 12/Regular 12 (SF Pro / Roboto 12, line-height 14), màu `#7A7A7A` (Text/subtlest). Căn giữa theo chiều dọc với icon, cách icon 4 pt:
   - Icon nằm bên phải tâm vòng (`cos θ_mid ≥ 0`) → nhãn ở **bên phải** icon.
   - Bên trái → nhãn ở **bên trái** icon (căn phải).
-- **Tránh chồng nhãn:** nếu 2 icon cách nhau < 32 pt (tâm–tâm), đẩy icon sau theo tiếp tuyến (theo chiều kim đồng hồ) đến khi đủ 32 pt; nếu vẫn chạm biên khung 311 thì giảm `R_label` tối đa xuống 116.
+- **Tránh chồng nhãn:** nếu 2 icon cách nhau < 32 pt (tâm–tâm), xoay góc đặt icon sau (cả đường nối đi kèm, vẫn trên tia từ tâm) theo chiều kim đồng hồ đến khi đủ 32 pt, tối đa ±6° so với `θ_mid`; nếu vẫn chạm biên khung 311 thì giảm `R_label` tối đa xuống 116 (đường nối ngắn lại tương ứng).
 - Nhãn không được ra ngoài khung 311; icon có thể chạm sát mép (Figma: x = 0).
 
 ---
