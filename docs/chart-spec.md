@@ -1,7 +1,5 @@
 # Spec biểu đồ tỷ trọng tài sản (donut) – Quản lý tài chính Phase 1
 
-Bản chốt 11/12/2026 · Phương án A: nhãn đặt quanh vòng, khoản nhỏ dồn sát thì ẩn nhãn.
-
 ---
 
 ## 1. Khi nào hiển thị
@@ -63,7 +61,7 @@ Khung biểu đồ nằm trong Thẻ tài sản (343 × 606, padding 16):
 | **311 × 256** cho mọi trường hợp, x 16, y 16 | **(150.5, 128)** – chính giữa khung | 10 |
 
 - Một khung duy nhất, tâm nằm giữa → khoảng trống trên và dưới đĩa nền bằng nhau (35 pt), nhãn đặt được ở mọi hướng. Danh sách bên dưới không nhảy khi dữ liệu đổi.
-- Lý do bỏ 2 khung cũ trong Figma: khung Một phần / Chỉ nguồn tiền 311 × 248 tâm (150.5, 112) chỉ còn 19 pt phía trên đĩa nền nên **không đặt được nhãn nào gần 12 giờ**; khung Đầy đủ 311 × 256 tâm (150.5, 136) chỉ còn 27 pt phía dưới nên **không đặt được nhãn ở 6 giờ**.
+- Lý do dùng 1 khung: khung Một phần / Chỉ nguồn tiền 311 × 248 tâm (150.5, 112) chỉ còn 19 pt phía trên đĩa nền nên **không đặt được nhãn nào gần 12 giờ**; khung Đầy đủ 311 × 256 tâm (150.5, 136) chỉ còn 27 pt phía dưới nên **không đặt được nhãn ở 6 giờ**.
 - **Figma cần cập nhật** theo mục này. Vị trí icon / nhãn trong Figma chỉ là minh hoạ với dữ liệu mẫu; dev đặt theo mục 3.5.1.
 
 ### 3.1 Các lớp (từ dưới lên)
@@ -111,7 +109,7 @@ Là **hình tròn nằm dưới vòng cung** (Ellipse 2110 trong component, Ø 1
   - Bên trái → nhãn ở **bên trái** icon (căn phải).
 - **Khối nhãn** = icon 30 × 30 + khoảng 4 + chữ % (rộng đo theo font thật). Đây là đơn vị dùng để kiểm tra va chạm.
 
-#### 3.5.1 Cách đặt nhãn (chốt 11/12, áp dụng cho mọi bộ dữ liệu)
+#### 3.5.1 Cách đặt nhãn (áp dụng cho mọi bộ dữ liệu)
 
 Mỗi khoản mục có góc đặt `φ` (ban đầu `φ = θ_mid`) và bán kính `R`. Tâm icon `C = P(R, φ)`.
 
@@ -124,7 +122,7 @@ Mỗi khoản mục có góc đặt `φ` (ban đầu `φ = θ_mid`) và bán kí
 4. **Gỡ chạm nhẹ:** thứ tự nhãn cố định theo thứ tự cung (theo `θ_mid`, chiều kim đồng hồ). Lặp lại cho mọi cặp nhãn: nếu 2 khối nhãn cách nhau < 4 pt thì nhãn đứng trước (theo thứ tự cung) dời **ngược** chiều kim đồng hồ 0,5°, nhãn đứng sau dời **cùng** chiều 0,5°, tính lại `R` theo bước 2. Dừng khi hết chạm hoặc không nhãn nào dời được nữa.
    - Mỗi nhãn lệch **tối đa ±10°** so với `θ_mid`.
    - Nhãn của cung lớn (quét ≥ 20°) không được ra khỏi cung của mình (chừa 2° mỗi đầu).
-   - **Vẫn còn 2 khối nhãn chạm nhau → ẩn toàn bộ đường nối, icon và % của tất cả khoản mục** (chốt 11/12). Biểu đồ chỉ còn đĩa nền + vòng cung; số liệu đầy đủ đã có ở danh sách bên dưới. Đây là trường hợp các khoản nhỏ dồn sát nhau, icon có nguy cơ đè lên nhau.
+   - **Vẫn còn 2 khối nhãn chạm nhau → ẩn toàn bộ đường nối, icon và % của tất cả khoản mục**. Biểu đồ chỉ còn đĩa nền + vòng cung; số liệu đầy đủ đã có ở danh sách bên dưới. Đây là trường hợp các khoản nhỏ dồn sát nhau, icon có nguy cơ đè lên nhau.
 5. **Một khoản mục (vòng kín):** không có θ_mid → đặt `φ = 214°` (góc trên trái, theo Figma), đầu trong đường nối `P(88, 214°)`.
 6. Hàm thuần, không phụ thuộc màn hình: cùng dữ liệu + cùng độ rộng chữ → cùng kết quả trên iOS và Android.
 
@@ -173,7 +171,7 @@ hiệnNhãn = không còn cặp nào cách nhau < 4
 
 ## 5. Tương tác
 
-Đã chốt: nhãn icon + % **hiện sẵn** (trừ trường hợp ẩn toàn bộ nhãn ở mục 3.5.1 bước 4); biểu đồ **không bấm được**, không có tooltip. Muốn xem chi tiết → bấm dòng tài sản bên dưới.
+Nhãn icon + % **hiện sẵn** (trừ trường hợp ẩn toàn bộ nhãn ở mục 3.5.1 bước 4); biểu đồ **không bấm được**, không có tooltip. Muốn xem chi tiết → bấm dòng tài sản bên dưới.
 
 ---
 
@@ -203,17 +201,7 @@ hiệnNhãn = không còn cặp nào cách nhau < 4
 
 ---
 
-## 8. Đã chốt / còn mở
-
-Đã chốt (11/12/2026):
-- **Phương án A**: nhãn đặt quanh vòng theo mục 3.5.1. Phương án B (nhãn xếp cột trái/phải, chạm để highlight) đã thử trên trang tham chiếu, không chọn.
-- Một khung 311 × 256, tâm (150.5, 128) cho mọi trường hợp (mục 3).
-- Khoản nhỏ dồn sát (nhãn vẫn chạm sau khi lệch ±10°) → ẩn toàn bộ đường nối, icon và % (mục 3.5.1 bước 4).
-- Vòng kín 1 khoản mục: dùng đúng màu khoản mục (ViettelPay `#96A3EA`), nhãn ở 214°.
-- Icon và logo đều 30 × 30; đường nối nét đứt `[1, 3]` đầu tròn.
-- Đĩa nền (lõi): `#F4F5FA` + viền gradient 2 pt, cách cung 6 pt.
-- Cung màu đặc, không inner shadow.
-- Biểu đồ không bấm được, không tooltip.
+## 8. Figma cần cập nhật / còn mở
 
 Figma cần cập nhật:
 - Biến thể Một phần và Chỉ nguồn tiền: khung 248 → 256.
