@@ -1,13 +1,5 @@
 # Spec biểu đồ tỷ trọng tài sản (donut) – Quản lý tài chính Phase 1
 
-> Hand-off cho dev native (iOS / Android). Cập nhật 11/12/2026: đường nối gióng từ tâm chart; chốt màu vòng 1 khoản mục, bỏ inner shadow cung, giữ nhãn hiện sẵn; lõi đĩa Ø186 cách cung đều 6 pt.
-> Nguồn Figma (chỉ dùng page **Design Phase 1** `807:22203` và page **Component** `923:51571`): file `VMlUmr0pCaA0pZLanPtJ9g` (Tài chính thông minh).
-> - Component "Thẻ tài sản" `1003:6188`, các biến thể: Đầy đủ `1003:5907`, Một phần `1003:6079`, Chỉ nguồn tiền `1003:6132`, Ẩn số dư `1003:6001`.
-> - Màn tham chiếu: Tầng 3 đủ 4 sản phẩm `814:12764`, Tầng 3 một phần `814:12557`, Tầng 2 đã nạp tiền `814:13527`.
-> - Prototype web: https://demo-personal-finance-pink.vercel.app (`?tang=3`, `?tang=3b`, `?tang=2b`).
->
-> Đơn vị: pt (iOS) = dp (Android), khung thiết kế 375 × 812. Góc tính theo độ, **0° = hướng 3 giờ, tăng theo chiều kim đồng hồ** (cùng quy ước với Figma `arcData`).
-
 ---
 
 ## 1. Khi nào hiển thị
@@ -24,14 +16,7 @@
 
 ---
 
-## 2. Dữ liệu đầu vào
-
-```
-ChartItem {
-  id: TIET_KIEM | TICH_LUY | VANG | CCQ | TIEN_DI_DONG | VIETTELPAY
-  value: Long          // đơn vị đồng, ≥ 0. Tài sản tài chính chỉ tính gốc, không tính lãi dự kiến
-}
-```
+## 2. Thứ tự, màu và cách tính %
 
 ### 2.1 Thứ tự vẽ (theo chiều kim đồng hồ, bắt đầu từ 12 giờ = 270°)
 
