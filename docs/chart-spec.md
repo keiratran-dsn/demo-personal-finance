@@ -204,7 +204,7 @@ Nhãn icon + % **hiện sẵn** (trừ trường hợp ẩn toàn bộ nhãn ở
 ## 8. Figma cần cập nhật / còn mở
 
 Figma cần cập nhật:
-- Biến thể Một phần và Chỉ nguồn tiền: khung 248 → 256.
+- Biến thể Một phần (`1003:6079`) và Chỉ nguồn tiền (`1003:6132`, `1003:6187`) của component Thẻ tài sản: frame "Chart tổng tài sản" đang cao 248 → tăng lên 256 cho bằng biến thể Đầy đủ. Danh sách "Tài sản tài chính" bên dưới dịch xuống 8 pt.
 - Cả 3 biến thể có biểu đồ: tâm vòng về y = 128 (Đầy đủ đang 136, Một phần / Chỉ nguồn tiền đang 112).
 
 Còn mở (spec đề xuất, BRD chưa nêu, cần PO xác nhận):
