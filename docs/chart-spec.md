@@ -114,14 +114,14 @@ Mỗi khoản mục có góc đặt `φ` (ban đầu `φ = θ_mid`) và bán kí
    - (b) Icon và chữ cách đĩa nền ≥ 2 pt: khoảng cách từ tâm vòng tới hình chữ nhật của icon và của chữ đều ≥ 95 (= 93 + 2).
    - Không có `R` nào thoả → góc φ **không đặt được**.
 3. **Góc không đặt được** (thường gặp gần 3 giờ / 9 giờ vì chữ nằm ngang chạm mép, hoặc sát mép trên/dưới): dời `φ` tới góc đặt được gần nhất, dò ±0,5°.
-4. **Tránh chồng:** thứ tự nhãn cố định theo thứ tự cung (theo `θ_mid`, chiều kim đồng hồ). Lặp lại cho mọi cặp nhãn: nếu 2 khối nhãn cách nhau < 4 pt thì nhãn đứng trước (theo thứ tự cung) dời **ngược** chiều kim đồng hồ 0,5°, nhãn đứng sau dời **cùng** chiều 0,5° (nhảy qua góc không đặt được nếu có), tính lại `R` theo bước 2. Dừng khi không còn cặp nào chạm nhau.
-   - **Nhãn của cung lớn (quét ≥ 20°) không được ra khỏi cung của mình** (chừa 2° mỗi đầu). Bị chặn thì chỉ nhãn kia dời → cụm nhãn của các cung nhỏ tự dạt sang chỗ trống, nhãn cung lớn giữ gần giữa cung.
-   - Sau 600 vòng mà vẫn kẹt (không nhãn nào dời được) thì bỏ ràng buộc trên, cho mọi nhãn dời tự do; tối đa 1.200 vòng.
+4. **Gỡ chạm nhẹ:** thứ tự nhãn cố định theo thứ tự cung (theo `θ_mid`, chiều kim đồng hồ). Lặp lại cho mọi cặp nhãn: nếu 2 khối nhãn cách nhau < 4 pt thì nhãn đứng trước (theo thứ tự cung) dời **ngược** chiều kim đồng hồ 0,5°, nhãn đứng sau dời **cùng** chiều 0,5°, tính lại `R` theo bước 2. Dừng khi hết chạm hoặc không nhãn nào dời được nữa.
+   - Mỗi nhãn lệch **tối đa ±10°** so với `θ_mid`.
+   - Nhãn của cung lớn (quét ≥ 20°) không được ra khỏi cung của mình (chừa 2° mỗi đầu).
+   - **Vẫn còn 2 khối nhãn chạm nhau → ẩn toàn bộ đường nối, icon và % của tất cả khoản mục** (chốt 11/12). Biểu đồ chỉ còn đĩa nền + vòng cung; số liệu đầy đủ đã có ở danh sách bên dưới. Đây là trường hợp các khoản nhỏ dồn sát nhau, icon có nguy cơ đè lên nhau.
 5. **Một khoản mục (vòng kín):** không có θ_mid → đặt `φ = 214°` (góc trên trái, theo Figma), đầu trong đường nối `P(88, 214°)`.
 6. Hàm thuần, không phụ thuộc màn hình: cùng dữ liệu + cùng độ rộng chữ → cùng kết quả trên iOS và Android.
 
-> Kiểm chứng trên trang thử: 8 bộ dữ liệu mẫu (gồm 3 khoản < 1% sát nhau ở 12 giờ, 6 khoản bằng nhau, vòng kín) và 3.000 bộ ngẫu nhiên → **không nhãn nào ra ngoài khung, không nhãn nào chồng nhau, thứ tự nhãn luôn đúng thứ tự cung**. Nhãn không bị dời thì đường nối vẫn gióng thẳng từ tâm như Figma.
-> Trường hợp cực đoan (4–5 khoản < 1% dồn một chỗ) nhãn có thể lệch tới khoảng 70° so với cung, đường nối dài và xiên hơn. Vẫn đọc được vì thứ tự nhãn trùng thứ tự cung.
+> Kiểm chứng trên trang thử: 8 bộ dữ liệu mẫu và 3.000 bộ ngẫu nhiên. Khi nhãn hiện thì **không nhãn nào ra ngoài khung, không nhãn nào chồng nhau**, nhãn lệch tối đa 10° so với cung. Mọi case bị ẩn nhãn đều có khoản mục nhỏ hơn 1,3%. Ví dụ ẩn: Tích luỹ / ViettelPay / Tiền di động mỗi khoản 1%, Gửi tiết kiệm 97%. Ví dụ vẫn hiện: dữ liệu mẫu Figma (10/10/10/40/30/20), 6 khoản bằng nhau, vòng kín.
 
 ---
 
@@ -134,6 +134,8 @@ Mỗi khoản mục có góc đặt `φ` (ban đầu `φ = θ_mid`) và bán kí
 | Icon quanh vòng | opacity 0→1, scale 0.3→1, lần lượt theo thứ tự 2.1 | 1000 + i × 70 | 600 | spring-pop `(0.34, 1.56, 0.64, 1)` |
 | Nhãn % + đường nối | opacity 0→1 | 1200 + i × 60 | 450 | ease |
 
+- Trường hợp ẩn nhãn (mục 3.5.1 bước 4): chỉ chạy đĩa nền + cung quét, không có bước icon và nhãn.
+
 - Trigger: lần đầu vào màn, đổi tầng KH / dữ liệu tải lại (M09). Không chạy lại khi chỉ đổi tab hoặc ẩn/hiện số dư.
 - Cung quét dùng **mask hình quạt** quét trên toàn bộ vòng đã vẽ sẵn (không vẽ từng cung nối tiếp), để khe hở và bo góc đúng ngay từ đầu.
 - Dữ liệu thay đổi khi đang hiển thị (ví dụ refresh): chạy lại M09 + M01, không nội suy góc giữa 2 bộ dữ liệu ở Phase 1.
@@ -144,7 +146,7 @@ Mỗi khoản mục có góc đặt `φ` (ban đầu `φ = θ_mid`) và bán kí
 
 ## 5. Tương tác
 
-Đã chốt: nhãn icon + % **hiện sẵn**; biểu đồ **không bấm được**, không có tooltip. Muốn xem chi tiết → bấm dòng tài sản bên dưới.
+Đã chốt: nhãn icon + % **hiện sẵn** (trừ trường hợp ẩn toàn bộ nhãn ở mục 3.5.1 bước 4); biểu đồ **không bấm được**, không có tooltip. Muốn xem chi tiết → bấm dòng tài sản bên dưới.
 
 ---
 
@@ -153,6 +155,7 @@ Mỗi khoản mục có góc đặt `φ` (ban đầu `φ = θ_mid`) và bán kí
 - Cả biểu đồ là 1 phần tử, không tách từng cung.
 - Label: `"Tỷ trọng tài sản: Gửi tiết kiệm 40%, Chứng chỉ quỹ 30%, Vàng 20%, …"` (sắp xếp % giảm dần).
 - Khi ẩn số dư vẫn đọc %, không đọc số tiền.
+- Khi ẩn toàn bộ nhãn trên hình (mục 3.5.1 bước 4), label đọc màn hình vẫn đọc đủ % từng khoản mục.
 - Dynamic Type / font scale: nhãn % giữ 12 pt (không scale) vì vị trí nhãn tính theo hình học; phần mô tả đầy đủ đã có ở danh sách bên dưới.
 
 ---
@@ -179,10 +182,11 @@ Mỗi khoản mục có góc đặt `φ` (ban đầu `φ = θ_mid`) và bán kí
 - Vòng kín 1 khoản mục dùng đúng màu khoản mục (ViettelPay `#96A3EA`).
 - Nhãn icon + % hiện sẵn, không tooltip.
 - Cung màu đặc, không inner shadow.
+- Các khoản nhỏ dồn sát (nhãn vẫn chạm sau khi lệch ±10°) → ẩn toàn bộ đường nối, icon và % (mục 3.5.1).
 
 Đề xuất 11/12, cần chốt và chỉnh Figma:
 - Một khung 311 × 256, tâm (150.5, 128) cho mọi trường hợp (mục 3).
-- Cách đặt nhãn mục 3.5.1 thay cho quy tắc cũ "xoay tối đa 6°, R_label tối thiểu 116" (quy tắc cũ làm nhãn ra ngoài khung hoặc chồng nhau khi có khoản mục gần 3 giờ / 9 giờ / 12 giờ hoặc nhiều khoản nhỏ sát nhau).
+- Cách đặt nhãn mục 3.5.1 thay cho quy tắc cũ "xoay tối đa 6°, R_label tối thiểu 116" (quy tắc cũ làm nhãn ra ngoài khung hoặc chồng nhau khi có khoản mục gần 3 giờ / 9 giờ / 12 giờ).
 - Vòng kín 1 khoản mục: nhãn ở 214°.
 
 Còn mở (đề xuất của spec, BRD chưa nêu, cần PO xác nhận):
