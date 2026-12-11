@@ -89,7 +89,8 @@ Là **hình tròn nằm dưới vòng cung** (Ellipse 2110 trong component, Ø 1
 
 ### 3.4 Đường nối (cung → icon)
 
-- Nét đứt 1 pt, màu `#D3D3D3` (Neutral/color-neutral-20), dash `[1, 3]`.
+- Nét đứt 1 pt, màu `#D3D3D3` (Neutral/color-neutral-20), dash `[1, 3]`, **đầu nét tròn (round cap)**. Đầu tròn cộng thêm 0,5 pt mỗi phía nên nhìn thấy là chấm tròn dài 2 pt, cách nhau 2 pt. Đầu vuông (butt) sẽ ra chấm 1 pt thưa và nhạt hơn Figma.
+  - iOS: `StrokeStyle(lineWidth: 1, lineCap: .round, dash: [1, 3])`. Android: `Paint.Cap.ROUND` + `DashPathEffect(floatArrayOf(1f, 3f), 0f)` (đơn vị dp → px).
 - **Gióng từ tâm chart ra:** đường nối nằm trên tia đi qua tâm vòng `(cx, cy)` theo góc giữa cung `θ_mid` (kéo dài đường nối vào trong sẽ đi qua đúng tâm). Không vẽ đoạn nào bên trong vòng cung.
 - Đầu trong: `r = 88` (sát mép ngoài cung R 87, nằm trên viền sáng 6 pt của đĩa nền).
 - Đầu ngoài:
