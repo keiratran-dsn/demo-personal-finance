@@ -22,12 +22,12 @@
 
 | # | Khoản mục | Màu cung | Icon nhãn |
 |---|---|---|---|
-| 1 | Tích luỹ | `#F3B05D` | Icon Tích luỹ (glow `#F88737`) |
-| 2 | ViettelPay | `#96A3EA` | Logo ViettelPay đỏ 24×24 |
-| 3 | Tiền di động | `#BDA0F1` | Logo Mobile Money 24×24 |
-| 4 | Gửi tiết kiệm | `#F86571` | Icon Tiết kiệm (glow `#F97771`) |
-| 5 | Chứng chỉ quỹ | `#6EC9AA` | Icon CCQ (glow `#79CAAC`, ảnh opacity 0.8) |
-| 6 | Vàng | `#F9D775` | Icon Vàng (glow `#FF9F1A`) |
+| 1 | Tích luỹ | `#F3B05D` | Icon 30×30 |
+| 2 | ViettelPay | `#96A3EA` | Logo 24×24 |
+| 3 | Tiền di động | `#BDA0F1` | Logo 24×24 |
+| 4 | Gửi tiết kiệm | `#F86571` | Icon 30×30 |
+| 5 | Chứng chỉ quỹ | `#6EC9AA` | Icon 30×30 |
+| 6 | Vàng | `#F9D775` | Icon 30×30 |
 
 - Màu cung trùng màu thanh bên trái mỗi dòng trong danh sách tài sản bên dưới.
 - Vòng kín 1 khoản mục (ví dụ chỉ có ViettelPay ở Tầng 2) dùng **đúng màu của khoản mục đó** (ViettelPay `#96A3EA`), không có màu riêng.
@@ -99,7 +99,7 @@ Là **hình tròn nằm dưới vòng cung** (Ellipse 2110 trong component, Ø 1
 
 ### 3.5 Icon + nhãn %
 
-- **Icon** 30 × 30: nền trắng bo góc (component "Shape icon Dịch vụ / Style = White"), bên trong có quầng màu Ø 16.7 blur 8.3 + icon sản phẩm ~18 pt. **Logo** ViettelPay / Mobile Money: 24 × 24, không nền.
+- **Icon / logo:** export nguyên khối từ Figma (@2x/@3x), không vẽ lại. Kích thước đặt: icon 30 × 30, logo ViettelPay / Tiền di động 24 × 24.
 - **Vị trí:** tâm icon nằm trên **cùng tia với đường nối** (tia `θ_mid` từ tâm vòng), bán kính `R_label = 126` với icon, `120` với logo (đo Figma: 120–130). Icon, đường nối và tâm chart thẳng hàng.
 - **Nhãn %:** Font 12/Regular 12 (SF Pro / Roboto 12, line-height 14), màu `#7A7A7A` (Text/subtlest). Căn giữa theo chiều dọc với icon, cách icon 4 pt:
   - Icon nằm bên phải tâm vòng (`cos θ_mid ≥ 0`) → nhãn ở **bên phải** icon.
@@ -153,7 +153,6 @@ Là **hình tròn nằm dưới vòng cung** (Ellipse 2110 trong component, Ø 1
 
 ### Chung
 - Tách hàm thuần `layout(items) → [Segment(start, sweep, color), Label(center, side, text)]` để unit test (làm tròn %, góc tối thiểu, tránh chồng nhãn).
-- Export icon từ Figma ở @2x/@3x (icon 30×30, logo 24×24); không vẽ lại bằng code.
 
 ---
 
