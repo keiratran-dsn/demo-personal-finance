@@ -23,8 +23,8 @@
 | # | Khoản mục | Màu cung | Icon nhãn |
 |---|---|---|---|
 | 1 | Tích luỹ | `#F3B05D` | Icon 30×30 |
-| 2 | ViettelPay | `#96A3EA` | Logo 24×24 |
-| 3 | Tiền di động | `#BDA0F1` | Logo 24×24 |
+| 2 | ViettelPay | `#96A3EA` | Logo 30×30 |
+| 3 | Tiền di động | `#BDA0F1` | Logo 30×30 |
 | 4 | Gửi tiết kiệm | `#F86571` | Icon 30×30 |
 | 5 | Chứng chỉ quỹ | `#6EC9AA` | Icon 30×30 |
 | 6 | Vàng | `#F9D775` | Icon 30×30 |
@@ -94,12 +94,12 @@ Là **hình tròn nằm dưới vòng cung** (Ellipse 2110 trong component, Ø 1
 - Đầu trong: `r = 88` (sát mép ngoài cung R 87, nằm trên viền sáng 6 pt của đĩa nền).
 - Đầu ngoài:
   - Icon 30×30: `r = R_label − 10` (≈ 116) → đầu nét chui dưới icon ~5 pt, icon vẽ đè lên. Độ dài nét ≈ 28.
-  - Logo 24×24 (ViettelPay, Tiền di động): dừng cách mép logo 4 pt → `r ≈ R_label − 16` (≈ 104). Độ dài nét ≈ 17–20.
+  - Logo 30×30 (ViettelPay, Tiền di động): dừng ở mép logo → `r ≈ R_label − 15` (≈ 105). Độ dài nét ≈ 17–20.
 - Công thức điểm: `P(r) = (cx + r·cos θ_mid, cy + r·sin θ_mid)` (0° = 3 giờ, chiều kim đồng hồ, trục y hướng xuống).
 
 ### 3.5 Icon + nhãn %
 
-- **Icon / logo:** export nguyên khối từ Figma (@2x/@3x), không vẽ lại. Kích thước đặt: icon 30 × 30, logo ViettelPay / Tiền di động 24 × 24.
+- **Icon / logo:** export nguyên khối từ Figma (@2x/@3x), không vẽ lại. Kích thước đặt: tất cả icon và logo đều 30 × 30.
 - **Vị trí:** tâm icon nằm trên **cùng tia với đường nối** (tia `θ_mid` từ tâm vòng), bán kính `R_label = 126` với icon, `120` với logo (đo Figma: 120–130). Icon, đường nối và tâm chart thẳng hàng.
 - **Nhãn %:** Font 12/Regular 12 (SF Pro / Roboto 12, line-height 14), màu `#7A7A7A` (Text/subtlest). Căn giữa theo chiều dọc với icon, cách icon 4 pt:
   - Icon nằm bên phải tâm vòng (`cos θ_mid ≥ 0`) → nhãn ở **bên phải** icon.
