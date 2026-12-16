@@ -45,10 +45,39 @@
    Ví dụ: 33,4% / 33,3% / 33,3%. Làm tròn riêng → 33 + 33 + 33 = 99%. Theo cách trên: phần nguyên 33 / 33 / 33, thiếu 1% → cộng cho khoản 33,4% (phần lẻ lớn nhất) → **34% / 33% / 33%**.
 4. Khoản mục > 0 nhưng % thực < 0,5% → nhãn `<1%`, không tham gia bước cộng phần thiếu. Khoản mục có nhãn sau làm tròn ra 0% (% thực từ 0,5% đến dưới 1% mà không được cộng phần thiếu) cũng hiển thị `<1%`.
 5. Góc quét cung tính theo **% thực (chưa làm tròn)**: `sweep_i = (360 − n × GAP) × value_i / total`, với `n` = số khoản mục > 0 và `GAP = 1.3°` (≈ 2 pt ở mép ngoài). Khi `n = 1` thì `GAP = 0`, vẽ vòng kín.
-6. **Góc quét tối thiểu 4°** (để cung đủ to còn thấy). Cung nào < 4° thì nâng lên 4°; tổng phần góc bù được **chia đều** (không theo tỉ lệ) và trừ vào các cung còn lại > 4°. Nếu trừ xong có cung tụt dưới 4° thì lặp lại bước này với cung đó.
+6. **Góc quét tối thiểu 4°**, xem chi tiết mục 2.3.
 7. Cung đầu tiên bắt đầu ở `270° + GAP/2`, các cung sau nối tiếp, cách nhau `GAP`.
 
 > Số trên Figma (10/10/10/40/30/20 = 120%) và độ dài cung chỉ là dữ liệu mẫu, không suy ra tỉ lệ từ đó.
+
+### 2.3 Mỗi cung tối thiểu 4°
+
+**Mục đích:** khoản mục rất nhỏ (ví dụ 0,1%) nếu vẽ đúng tỉ lệ sẽ chỉ là một vạch mảnh, gần như không thấy và không bo góc được. Mọi khoản mục > 0 đều phải có cung nhìn thấy được.
+
+**Quy tắc:**
+1. Tính góc quét theo % thực như mục 2.2 bước 5.
+2. Cung nào có góc quét < 4° → nâng lên đúng **4°**.
+3. Phần góc vừa nâng thêm (tổng của tất cả cung được nâng) được **chia đều** (không chia theo tỉ lệ) và **trừ vào các cung còn lại** (các cung ≥ 4°).
+4. Nếu sau khi trừ có cung tụt xuống dưới 4° → cung đó cũng được nâng lên 4°, lặp lại bước 3 với các cung còn lại.
+5. Tổng góc quét + khe hở vẫn luôn = 360°.
+
+**Lưu ý:**
+- Chỉ ảnh hưởng **độ dài cung**. Nhãn % vẫn tính từ % thực (mục 2.2 bước 3–4), không tính lại theo góc đã nâng.
+- Không áp dụng khi chỉ có 1 khoản mục (vòng kín 360°).
+- Cung 4° hẹp nên bán kính bo góc tự giảm theo công thức ở mục 3.3 (mép trong còn khoảng 1,8 pt).
+
+**Ví dụ:** Gửi tiết kiệm 97%, Tích luỹ 1%, ViettelPay 1%, Tiền di động 1% (n = 4).
+
+| Khoản mục | Góc theo % thực | Sau khi áp dụng tối thiểu 4° | Nhãn |
+|---|---|---|---|
+| Tích luỹ | 3,548° | **4°** | 1% |
+| ViettelPay | 3,548° | **4°** | 1% |
+| Tiền di động | 3,548° | **4°** | 1% |
+| Gửi tiết kiệm | 344,156° | 344,156 − 1,356 = **342,8°** | 97% |
+
+- Góc khả dụng = 360 − 4 × 1,3 = 354,8°.
+- Phần nâng thêm = 3 × (4 − 3,548) = 1,356°, trừ hết vào Gửi tiết kiệm (cung duy nhất ≥ 4°).
+- Kiểm tra: 4 + 4 + 4 + 342,8 + 4 × 1,3 = 360°.
 
 ---
 
