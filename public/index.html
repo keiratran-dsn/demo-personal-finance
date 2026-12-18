@@ -448,7 +448,7 @@ p{margin:0}
 .svc{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-size:16px;line-height:20px;font-weight:510;letter-spacing:-.31px;color:var(--neutral-100);transition:transform .15s}
 .i48{position:relative;flex:none;width:48px;height:48px;overflow:hidden}
 .i48.free{overflow:visible}
-/* Sản phẩm – 3 option danh sách Tài chính - Bảo hiểm (Figma 2295:13297): chọn ở bảng điều khiển hoặc ?sp=1|2|3 */
+/* Sản phẩm – 3 option danh sách Tài chính - Bảo hiểm (Figma 2295:13297): chọn ở bảng điều khiển hoặc ?sp=1|2|3|4 (Opt 4: 2295:13306) */
 .sp-list{display:none}
 #svProducts[data-sp] .svc-list.cur{display:none}
 #svProducts[data-sp] .sp-list{display:flex;margin-left:-4px}  /* Figma: list x 16 (trang đang padding 20) */
@@ -466,6 +466,10 @@ p{margin:0}
 #svProducts[data-sp="2"] .sp-ic img{left:2px;top:2px}
 #svProducts[data-sp="2"] .sp-chev{display:block}
 #svProducts[data-sp="3"] .sp-list{gap:20px}                 /* Opt 3 (2295:13014): icon 40, không kẻ */
+#svProducts[data-sp="4"] .sp-list{gap:16px}                 /* Opt 4 (2295:13306): mỗi dòng là thẻ trắng bo 16, có mũi tên */
+#svProducts[data-sp="4"] .sp-list .svc{height:72px;padding:16px;background:var(--white);border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,.02)}
+#svProducts[data-sp="4"] .sp-chev{display:block}
+#svProducts[data-sp="4"] .pv-bg{background:var(--neutral-02)}               /* Opt 4: nền phẳng #FBFBFB, không gradient tím */
 
 /* Câu hỏi thường gặp */
 .faq-bg{position:absolute;inset:0;background:#fff}
@@ -1196,7 +1200,7 @@ p{margin:0}
  <div class="sub" id="tierNote"></div>
  <div class="seg" id="hangSeg"><button data-h="" class="on">Hiện tại</button><button data-h="standard">Standard</button><button data-h="priority">Priority</button><button data-h="private">Private</button></div>
  <div class="sub">Màn Sản phẩm</div>
- <div class="seg" id="spSeg"><button data-sp="" class="on">Hiện tại</button><button data-sp="1">Opt 1</button><button data-sp="2">Opt 2</button><button data-sp="3">Opt 3</button></div>
+ <div class="seg" id="spSeg"><button data-sp="" class="on">Hiện tại</button><button data-sp="1">Opt 1</button><button data-sp="2">Opt 2</button><button data-sp="3">Opt 3</button><button data-sp="4">Opt 4</button></div>
  <div class="seg" id="seg"><button data-s="0" class="on">Mặc định</button><button data-s="1">Scroll</button></div>
  <div class="acts"><button id="demo">▶ Demo cuộn</button><button id="replay" class="ghost">↺ Intro</button></div>
 </div>
@@ -2075,7 +2079,7 @@ dragScroll(prodPager, "x");
 /* Sản phẩm: 3 option danh sách Tài chính - Bảo hiểm (Figma 2295:13297) */
 const spSeg = document.getElementById("spSeg"), svProd = document.getElementById("svProducts");
 function setSp(k, open){
-  if (!["", "1", "2", "3"].includes(k)) k = "";
+  if (!["", "1", "2", "3", "4"].includes(k)) k = "";
   spSeg.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.sp === k));
   k ? svProd.dataset.sp = k : delete svProd.dataset.sp;
   const u = new URL(location.href); k ? u.searchParams.set("sp", k) : u.searchParams.delete("sp");
