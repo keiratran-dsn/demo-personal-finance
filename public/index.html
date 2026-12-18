@@ -21,6 +21,7 @@
   --neutral-05:#F4F4F4;       /* Neutral/Dark 05 – border/subtle */
   --neutral-02:#FBFBFB;       /* Neutral/Dark 02 */
   --border-default:#E9E9E9;
+  --red-vtm-05:#FEF2F5;        /* Primary/color-red-vtm-05 */
   --white:#FFFFFF;
   --red:#EE0033;              /* Primary/ViettelPay Red 100 */
   --green:#59B16F;            /* Services/Green */
@@ -447,6 +448,24 @@ p{margin:0}
 .svc{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-size:16px;line-height:20px;font-weight:510;letter-spacing:-.31px;color:var(--neutral-100);transition:transform .15s}
 .i48{position:relative;flex:none;width:48px;height:48px;overflow:hidden}
 .i48.free{overflow:visible}
+/* Sản phẩm – 3 option danh sách Tài chính - Bảo hiểm (Figma 2295:13297): chọn ở bảng điều khiển hoặc ?sp=1|2|3 */
+.sp-list{display:none}
+#svProducts[data-sp] .svc-list.cur{display:none}
+#svProducts[data-sp] .sp-list{display:flex;margin-left:-4px}  /* Figma: list x 16 (trang đang padding 20) */
+.sp-list .svc{gap:12px}
+.sp-ic{position:relative;flex:none;width:40px;height:40px}
+.sp-ic img{position:absolute;left:0;top:0;width:40px;height:40px}
+.sp-t{flex:1 1 auto;min-width:0}
+.sp-chev,.sp-div{display:none}
+.sp-div{flex:none;height:1px;background:#F4F4F4}
+#svProducts[data-sp="1"] .sp-list{gap:16px}                 /* Opt 1 (2295:12589): icon 40, có kẻ */
+#svProducts[data-sp="1"] .sp-div{display:block}
+#svProducts[data-sp="2"] .sp-list{gap:12px}                 /* Opt 2 (2295:12717): nền icon 44 bo 12, có kẻ, có mũi tên */
+#svProducts[data-sp="2"] .sp-div{display:block}
+#svProducts[data-sp="2"] .sp-ic{width:44px;height:44px;border-radius:12px;background:var(--red-vtm-05)}
+#svProducts[data-sp="2"] .sp-ic img{left:2px;top:2px}
+#svProducts[data-sp="2"] .sp-chev{display:block}
+#svProducts[data-sp="3"] .sp-list{gap:20px}                 /* Opt 3 (2295:13014): icon 40, không kẻ */
 
 /* Câu hỏi thường gặp */
 .faq-bg{position:absolute;inset:0;background:#fff}
@@ -897,13 +916,26 @@ p{margin:0}
     </header>
     <div class="ptabs" id="prodTabs"><button class="on">Tài chính - Bảo hiểm</button><button>Thanh toán</button><i class="ptrack"></i><i class="pind" id="prodInd"></i></div>
     <div class="pager" id="prodPager">
-     <div class="page"><div class="svc-list">
+     <div class="page"><div class="svc-list cur">
       <button class="svc st"><span class="i48"><img class="fill" src="assets/svcTietKiem.png" alt=""></span><span>Tiết kiệm</span></button>
       <button class="svc st"><span class="i48"><img class="fill" src="assets/svcTichLuy.png" alt=""></span><span>Tích luỹ</span></button>
       <button class="svc st"><span class="i48"><img class="fill" src="assets/svcCCQ.png" alt=""></span><span>Chứng chỉ quỹ</span></button>
       <button class="svc st"><span class="i48"><img class="fill" src="assets/svcVang.png" alt=""></span><span>Vàng</span></button>
       <button class="svc st"><span class="i48"><img class="fill" src="assets/svcDTCK.png" alt=""></span><span>Đầu tư chứng khoán</span></button>
       <button class="svc st"><span class="i48"><img class="fill" src="assets/svcVay.png" alt=""></span><span>Vay tiền mặt</span></button>
+     </div>
+     <div class="svc-list sp-list" id="spList">
+      <button class="svc st"><span class="sp-ic"><img src="assets/spTietKiem.png" alt=""></span><span class="sp-t">Tiết kiệm</span><span class="chev sp-chev"><img data-a="chevron" alt=""></span></button>
+      <i class="sp-div st"></i>
+      <button class="svc st"><span class="sp-ic"><img src="assets/spTichLuy.png" alt=""></span><span class="sp-t">Tích luỹ</span><span class="chev sp-chev"><img data-a="chevron" alt=""></span></button>
+      <i class="sp-div st"></i>
+      <button class="svc st"><span class="sp-ic"><img src="assets/spCCQ.png" alt=""></span><span class="sp-t">Chứng chỉ quỹ</span><span class="chev sp-chev"><img data-a="chevron" alt=""></span></button>
+      <i class="sp-div st"></i>
+      <button class="svc st"><span class="sp-ic"><img src="assets/spVang.png" alt=""></span><span class="sp-t">Vàng</span><span class="chev sp-chev"><img data-a="chevron" alt=""></span></button>
+      <i class="sp-div st"></i>
+      <button class="svc st"><span class="sp-ic"><img src="assets/spDTCK.png" alt=""></span><span class="sp-t">Đầu tư chứng khoán</span><span class="chev sp-chev"><img data-a="chevron" alt=""></span></button>
+      <i class="sp-div st"></i>
+      <button class="svc st"><span class="sp-ic"><img src="assets/spVay.png" alt=""></span><span class="sp-t">Vay tiền mặt</span><span class="chev sp-chev"><img data-a="chevron" alt=""></span></button>
      </div></div>
      <div class="page"><div class="svc-list">
       <button class="svc st"><span class="i48 free">
@@ -1163,6 +1195,8 @@ p{margin:0}
  <div class="seg" id="subSeg3"><button data-sub="3" class="on">Đủ 4 sản phẩm</button><button data-sub="3b">Một phần</button></div>
  <div class="sub" id="tierNote"></div>
  <div class="seg" id="hangSeg"><button data-h="" class="on">Hiện tại</button><button data-h="standard">Standard</button><button data-h="priority">Priority</button><button data-h="private">Private</button></div>
+ <div class="sub">Màn Sản phẩm</div>
+ <div class="seg" id="spSeg"><button data-sp="" class="on">Hiện tại</button><button data-sp="1">Opt 1</button><button data-sp="2">Opt 2</button><button data-sp="3">Opt 3</button></div>
  <div class="seg" id="seg"><button data-s="0" class="on">Mặc định</button><button data-s="1">Scroll</button></div>
  <div class="acts"><button id="demo">▶ Demo cuộn</button><button id="replay" class="ghost">↺ Intro</button></div>
 </div>
@@ -1911,7 +1945,7 @@ function svAnim(el, kf, opt){
 const offT = v => v.classList.contains("modal") ? "translateY(100%)" : "translateX(100%)";
 
 function svStagger(v){
-  v.querySelectorAll(".st").forEach((el, i) => el.animate(
+  [...v.querySelectorAll(".st")].filter(el => el.getClientRects().length).forEach((el, i) => el.animate(
     [{ opacity:0, transform:"translateY(14px)" }, { opacity:1, transform:"none" }],
     { duration:520, delay:140 + i * 45, easing:SV_EASE, fill:"backwards" }));
 }
@@ -2038,6 +2072,20 @@ function prodSync(){
 prodPager.addEventListener("scroll", prodSync, { passive:true });
 prodTabs.forEach((b, k) => b.addEventListener("click", () => prodPager.scrollTo({ left:k * 375, behavior:"smooth" })));
 dragScroll(prodPager, "x");
+/* Sản phẩm: 3 option danh sách Tài chính - Bảo hiểm (Figma 2295:13297) */
+const spSeg = document.getElementById("spSeg"), svProd = document.getElementById("svProducts");
+function setSp(k, open){
+  if (!["", "1", "2", "3"].includes(k)) k = "";
+  spSeg.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.sp === k));
+  k ? svProd.dataset.sp = k : delete svProd.dataset.sp;
+  const u = new URL(location.href); k ? u.searchParams.set("sp", k) : u.searchParams.delete("sp");
+  try { history.replaceState(null, "", u); } catch (e) {}
+  if (!open) return;
+  if (svProd.classList.contains("open")) { prodPager.scrollTo({ left:0, behavior:"smooth" }); svStagger(svProd); }
+  else svOpen("svProducts");
+}
+spSeg.querySelectorAll("button").forEach(b => b.addEventListener("click", () => setSp(b.dataset.sp, true)));
+setSp(new URLSearchParams(location.search).get("sp") || "", false);
 
 /* Câu hỏi thường gặp: accordion */
 document.querySelectorAll("#svFaq .faq-q").forEach(q => q.addEventListener("click", () => q.parentElement.classList.toggle("open")));
